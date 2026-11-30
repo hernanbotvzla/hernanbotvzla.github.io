@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>HERNANBOT | Juegos Digitales, Clásicos, Liberación, Recargas y PC en Mérida</title>
+  <meta name="description" content="Catálogo oficial de Hernanbot (@hernanbotvzla). Juegos digitales y físicos (PS5, PS4, Switch, Xbox 360, PS3, PS2, Wii, 3DS, DS, PSP), liberación de consolas, recargas y soporte técnico en Ejido, Mérida." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-bottom" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- HEADER / LINK-IN-BIO HERO -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div class="brand-avatar" aria-label="Logo Hernanbot">
+          <svg viewBox="0 0 100 100" class="power-svg" role="img" aria-label="Ícono encendido Hernanbot">
+            <defs>
+              <linearGradient id="powerGrad" gradientUnits="userSpaceOnUse" x1="50" y1="14" x2="50" y2="86">
+                <stop offset="0%" stop-color="#ff9900" />
+                <stop offset="55%" stop-color="#ff4d00" />
+                <stop offset="100%" stop-color="#e60026" />
+              </linearGradient>
+            </defs>
+            <path d="M50 14 L50 48" stroke="url(#powerGrad)" stroke-width="12" stroke-linecap="round" fill="none" />
+            <path d="M30 26 A32 32 0 1 0 70 26" stroke="url(#powerGrad)" stroke-width="12" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+
+        <div class="hero-identity">
+          <div class="status-row">
+            <span id="store-status-pill" class="status-pill status-open">
+              <span class="status-dot"></span>
+              <span id="store-status-text">Tienda física en Ejido</span>
+            </span>
+          </div>
+          <h1 class="brand-title">HERNANBOT</h1>
+          <p class="brand-subtitle">Juegos Digitales y Físicos • Liberación • Recargas • PC</p>
+        </div>
+      </div>
+
+      <!-- SELLO DE CONFIANZA LOCAL -->
+      <div class="trust-banner">
+        <div class="trust-icon">🛡️</div>
+        <div class="trust-copy">
+          <strong>Tienda Física en Ejido, Mérida (C.C. Matriz Plaza, Piso 1, Local 27)</strong>
+          <span>PS5 • PS4 • Switch • Xbox 360 • PS3 • PS2 • Wii • 3DS • DS • PSP • PC | Pago Móvil, Binance USDT y Efectivo.</span>
+        </div>
+      </div>
+
+      <!-- ACCIONES RÁPIDAS (LINK-IN-BIO PILLS) -->
+      <div class="quick-links quick-links-4">
+        <a id="btn-wa-direct" href="#" target="_blank" rel="noopener" class="quick-btn quick-btn-wa">
+          <span>💬 WhatsApp</span>
+        </a>
+        <button type="button" id="btn-open-pagomovil" class="quick-btn quick-btn-pm">
+          <span>📲 Pago Móvil</span>
+        </button>
+        <a id="btn-ubicacion" href="#" target="_blank" rel="noopener" class="quick-btn">
+          <span>📍 Cómo Llegar</span>
+        </a>
+        <a id="btn-ig" href="#" target="_blank" rel="noopener" class="quick-btn">
+          <span>📸 Instagram</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- BARRA DE MONEDA (USD A TASA USDT vs BOLÍVARES) -->
+    <div class="currency-bar" role="region" aria-label="Selector de moneda y tasa USDT">
+      <div class="currency-info">
+        <span class="currency-label">Tarifas en $ cotizadas a <strong>Tasa USDT</strong>:</span>
+        <span id="rate-indicator" class="rate-chip">⚡ Tasa USDT: Cargando...</span>
+      </div>
+      <div class="currency-switch">
+        <button type="button" class="curr-btn active" data-currency="USD">$ USD (Tasa USDT)</button>
+        <button type="button" class="curr-btn" data-currency="VES">Bs. Pago Móvil</button>
+      </div>
+    </div>
+
+    <!-- PESTAÑAS DE NAVEGACIÓN PRINCIPAL (5 SECCIONES) -->
+    <nav class="main-tabs main-tabs-5" aria-label="Secciones de Hernanbot">
+      <button type="button" class="tab-btn active" data-tab="clasicos">💿 360•PS3•PS2•Switch•Retro</button>
+      <button type="button" class="tab-btn" data-tab="juegos">🎮 PS4 • PS5 • PC</button>
+      <button type="button" class="tab-btn" data-tab="recargas">🔥 Recargas</button>
+      <button type="button" class="tab-btn" data-tab="soporte">🔓 Liberación &amp; PC</button>
+      <button type="button" class="tab-btn" data-tab="sala">🕹️ Sala &amp; Local</button>
+    </nav>
+
+    <!-- SECCIÓN NUEVA: CATÁLOGO COMPLETO CONSOLAS EN TIENDA (360, PS2, PS3, WII, DS, 3DS, PSP, SWITCH) -->
+    <section id="tab-clasicos" class="tab-panel active">
+      <div class="section-head">
+        <div>
+          <h2>Catálogo en Tienda: Switch • Xbox 360 • PS3 • PS2 • Wii • 3DS • DS • PSP</h2>
+          <p>Ordenado desde los más populares. <strong>100% disponibles en digital directo en nuestra tienda</strong> y títulos seleccionados en formato físico.</p>
+        </div>
+      </div>
+
+      <!-- AVISO DE COMBOS + SALTO A LIBERACIÓN -->
+      <div class="store-install-banner">
+        <div class="store-install-text">
+          <strong>⚡ Instalación Digital en Tienda + Juegos Físicos + Liberación</strong>
+          <span>Trae tu consola, disco duro, pendrive o MicroSD al Local 27. ¡Armamos combos con descuento por paquete de juegos o llenado completo!</span>
+        </div>
+        <div class="store-install-actions">
+          <button type="button" class="btn-primary-inline" data-custom-wa="Hola Hernanbot! Quiero cotizar un combo / llenado de juegos digitales en tienda para mi consola: ">
+            📦 Cotizar Combo por Cantidad
+          </button>
+          <button type="button" class="btn-secondary" id="btn-jump-liberacion">
+            🔓 Ver Liberación de Consolas
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="classic-search" placeholder="Buscar en las 8 consolas (ej. San Andreas, Tenkaichi 3, Mario, Pokémon, God of War, Zelda...)" autocomplete="off" />
+        </div>
+        <div class="platform-pills" id="classic-filters">
+          <button type="button" class="pill-btn active" data-classic-console="TODOS">🔥 Más Populares (Todos)</button>
+          <button type="button" class="pill-btn" data-classic-console="Switch">Switch</button>
+          <button type="button" class="pill-btn" data-classic-console="Xbox 360">Xbox 360</button>
+          <button type="button" class="pill-btn" data-classic-console="PS3">PS3</button>
+          <button type="button" class="pill-btn" data-classic-console="PS2">PS2</button>
+          <button type="button" class="pill-btn" data-classic-console="Wii">Nintendo Wii</button>
+          <button type="button" class="pill-btn" data-classic-console="3DS">Nintendo 3DS</button>
+          <button type="button" class="pill-btn" data-classic-console="DS">Nintendo DS</button>
+          <button type="button" class="pill-btn" data-classic-console="PSP">PSP</button>
+        </div>
+      </div>
+
+      <div class="catalog-counter-row">
+        <span id="classic-results-count">Mostrando los títulos más pedidos</span>
+      </div>
+
+      <div id="clasicos-grid" class="cards-grid"></div>
+
+      <div id="classic-load-more-wrap" class="load-more-wrap hidden">
+        <button type="button" id="btn-load-more-classics" class="btn-load-more">
+          ⬇️ Cargar más títulos del catálogo
+        </button>
+      </div>
+
+      <div class="custom-request-box">
+        <div>
+          <strong>¿Buscas otro juego de PS2, PS3, Xbox 360, Wii, DS, 3DS, PSP o Switch?</strong>
+          <p>Manejamos miles de ROMs/ISOs verificadas en tienda para instalación digital inmediata y encargos en físico.</p>
+        </div>
+        <button type="button" class="btn-secondary" data-custom-wa="Hola Hernanbot! Estoy buscando este juego (digital en tienda o físico) y quiero saber disponibilidad: ">
+          Pedir cualquier título por WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: JUEGOS DIGITALES ONLINE (PS4, PS5, PC, XBOX SERIES) -->
+    <section id="tab-juegos" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Juegos Digitales Online (PS4 • PS5 • Xbox Series • Switch • PC)</h2>
+          <p>Cuentas primarias/secundarias y códigos digitales con entrega por WhatsApp y garantía de tienda física.</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="game-search" placeholder="Buscar juego online (ej. FC 27, GTA V, Spider-Man 2, Black Ops 6...)" autocomplete="off" />
+        </div>
+        <div class="platform-pills" id="platform-filters">
+          <button type="button" class="pill-btn active" data-platform="TODOS">Todos</button>
+          <button type="button" class="pill-btn" data-platform="PS5">PS5</button>
+          <button type="button" class="pill-btn" data-platform="PS4">PS4</button>
+          <button type="button" class="pill-btn" data-platform="Switch">Switch</button>
+          <button type="button" class="pill-btn" data-platform="Xbox">Xbox</button>
+          <button type="button" class="pill-btn" data-platform="PC">PC</button>
+        </div>
+      </div>
+
+      <div id="juegos-grid" class="cards-grid"></div>
+
+      <div class="custom-request-box">
+        <div>
+          <strong>¿No ves el juego que quieres en esta lista?</strong>
+          <p>Tenemos cientos de títulos para PS4, PS5, Xbox, Switch y PC bajo pedido inmediato.</p>
+        </div>
+        <button type="button" class="btn-secondary" data-custom-wa="Hola Hernanbot! Estoy buscando este juego digital y quiero saber disponibilidad y precio: ">
+          Pedir otro título por WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: RECARGAS AL INSTANTE -->
+    <section id="tab-recargas" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Recargas y Gift Cards al Instante</h2>
+          <p>Selecciona tu paquete, agrégalo al pedido y paga con Pago Móvil (Banco de Venezuela), Binance Pay (USDT) o Efectivo.</p>
+        </div>
+      </div>
+
+      <div id="recargas-grid" class="cards-grid"></div>
+
+      <div class="custom-request-box">
+        <div>
+          <strong>¿Buscas otra recarga, pase de batalla o tarjeta de regalo?</strong>
+          <p>Recargamos prácticamente cualquier juego móvil o plataforma en minutos.</p>
+        </div>
+        <button type="button" class="btn-secondary" data-custom-wa="Hola Hernanbot! Quiero consultar el precio de una recarga especial: ">
+          Consultar otra recarga
+        </button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: LIBERACIÓN DE CONSOLAS, PROGRAMAS Y SOPORTE TÉCNICO -->
+    <section id="tab-soporte" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>🔓 Liberación de Consolas e Instalación de Programas</h2>
+          <p>Desbloquea todo el potencial de tu consola en nuestro taller en Ejido (Switch, PS3, Xbox 360, PS2, Wii, 3DS, DS y PSP).</p>
+        </div>
+      </div>
+
+      <div id="liberacion-grid" class="liberacion-grid"></div>
+
+      <div class="section-head" style="margin-top: 28px;">
+        <div>
+          <h2>🛠️ Mantenimiento de Consolas, PC y Laptops</h2>
+          <p>Servicio técnico garantizado en C.C. Matriz Plaza, Piso 1, Local 27.</p>
+        </div>
+      </div>
+
+      <div id="soporte-list" class="stack-list"></div>
+
+      <div class="custom-request-box highlight-box">
+        <div>
+          <strong>🖥️ ¿Quieres armar una PC o comprar Laptop / Consola?</strong>
+          <p>Te asesoramos según tu presupuesto y los programas o juegos que quieras correr.</p>
+        </div>
+        <button type="button" class="btn-primary-inline" data-custom-wa="Hola Hernanbot! Quiero asesoría o presupuesto de computadoras / laptops / consolas.">
+          Pedir asesoría por WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: SALA GAMER, CUMPLEAÑOS Y UBICACIÓN -->
+    <section id="tab-sala" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Sala de Videojuegos, Torneos y Cumpleaños</h2>
+          <p>Ven a jugar con tus panas en Ejido con consolas de última generación y el mejor ambiente gamer.</p>
+        </div>
+      </div>
+
+      <div class="info-cards-two">
+        <article class="feature-card">
+          <div class="feature-badge">🎂 Eventos y Combos</div>
+          <h3>Celebra tu Cumpleaños Gamer</h3>
+          <p>Reserva nuestra sala equipada con múltiples estaciones, pantallas, EA Sports FC, Smash Bros., Mortal Kombat y más para un cumpleaños inolvidable.</p>
+          <button type="button" class="btn-primary-inline" data-custom-wa="Hola Hernanbot! Quiero información y precios para reservar un Cumpleaños Gamer en la sala.">
+            Consultar Paquetes de Cumpleaños
+          </button>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-badge">🏆 Competitivo</div>
+          <h3>Torneos Sabáticos y Alquiler por Hora</h3>
+          <p>Participa en nuestros torneos con premios en efectivo o ven cualquier día de la semana a entrenar y pasar un buen rato.</p>
+          <button type="button" class="btn-secondary" data-custom-wa="Hola Hernanbot! Quiero consultar tarifas de la Sala de Videojuegos o próximos torneos.">
+            Reservar Cupo / Ver Tarifas
+          </button>
+        </article>
+      </div>
+
+      <article class="location-card">
+        <h3>📍 Visítanos en nuestra Tienda Física</h3>
+        <ul class="location-details">
+          <li><strong>Dirección:</strong> Plaza Bolívar de Ejido, C.C. Matriz Plaza, Piso 1, Local 27 (Ejido, Estado Mérida).</li>
+          <li><strong>Horario:</strong> Lunes a Domingo de 10:30 AM a 7:00 PM (corrido).</li>
+          <li><strong>Métodos de Pago:</strong> Pago Móvil (Banco de Venezuela), Binance Pay (USDT) y Efectivo en Tienda.</li>
+        </ul>
+        <div class="location-actions">
+          <a id="btn-maps" href="#" target="_blank" rel="noopener" class="btn-secondary">🗺️ Abrir en Google Maps</a>
+          <a id="btn-reel-loc-2" href="#" target="_blank" rel="noopener" class="btn-secondary">🎬 Ver video de cómo llegar</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="app-footer">
+      <p><strong>HERNANBOT</strong> • Videojuegos, Liberación, Recargas y Computadoras en Ejido, Mérida</p>
+      <p class="footer-sub">Atención rápida y garantizada por WhatsApp: <span id="footer-wa"></span></p>
+    </footer>
+  </main>
+
+  <!-- BARRA FLOTANTE DE PEDIDO -->
+  <div id="cart-bar" class="cart-bar hidden" role="region" aria-label="Resumen de pedido">
+    <div class="cart-bar-info">
+      <span id="cart-count" class="cart-badge">0</span>
+      <div>
+        <strong id="cart-summary-title">Tu pedido está listo</strong>
+        <span id="cart-summary-sub">Toca para ver total y datos de pago</span>
+      </div>
+    </div>
+    <button type="button" id="btn-open-cart" class="btn-checkout">
+      Ver Pedido →
+    </button>
+  </div>
+
+  <!-- MODAL DE CARRITO / ENVÍO A WHATSAPP -->
+  <div id="cart-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modal-title">🛒 Confirmar Pedido</h3>
+        <button type="button" id="btn-close-cart" class="icon-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="cart-items-list" class="cart-items-list"></div>
+
+      <div id="cart-totals-box" class="cart-totals-box"></div>
+
+      <div class="payment-selector">
+        <label for="payment-method">¿Con qué método vas a pagar?</label>
+        <select id="payment-method"></select>
+      </div>
+
+      <div id="checkout-pm-card" class="pm-box">
+        <div class="pm-box-head">
+          <strong>📲 Datos de Pago Móvil (Hernanbot)</strong>
+          <button type="button" class="btn-copy-all" id="btn-copy-pm-checkout">📋 Copiar todo</button>
+        </div>
+        <div class="pm-rows">
+          <div class="pm-row">
+            <span>Banco:</span>
+            <div>
+              <strong id="pm-checkout-bank">0102 - Banco de Venezuela</strong>
+              <button type="button" class="btn-mini-copy" data-copy-val="0102">Copiar</button>
+            </div>
+          </div>
+          <div class="pm-row">
+            <span>Cédula:</span>
+            <div>
+              <strong id="pm-checkout-ci">V-29.958.255</strong>
+              <button type="button" class="btn-mini-copy" data-copy-val="29958255">Copiar</button>
+            </div>
+          </div>
+          <div class="pm-row">
+            <span>Teléfono:</span>
+            <div>
+              <strong id="pm-checkout-phone">0412-4262568</strong>
+              <button type="button" class="btn-mini-copy" data-copy-val="04124262568">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <p class="pm-hint">Puedes transferir ahora y anotar los últimos 4 dígitos de referencia abajo, o coordinar primero por WhatsApp (o pagar directo en tienda al traer tu consola).</p>
+      </div>
+
+      <div id="checkout-binance-card" class="pm-box binance-box hidden">
+        <strong>⚡ Pago rápido con Binance Pay (USDT) — 0% Comisión</strong>
+        <p class="pm-hint">Al enviar tu pedido a WhatsApp te pasaremos al instante nuestro Binance ID / QR para completar el pago exacto en USDT.</p>
+      </div>
+
+      <div class="customer-note-wrap">
+        <label for="customer-name">Tu nombre, consola, ID de jugador o N° de Referencia (opcional):</label>
+        <input type="text" id="customer-name" placeholder="Ej: Carlos • Consola Xbox 360 / PS2 • Ref: 8492" />
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-send-wa" class="btn-wa-submit">
+          📲 Enviar Pedido por WhatsApp
+        </button>
+        <button type="button" id="btn-clear-cart" class="btn-text-danger">
+          Vaciar selección
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DIRECTO DE DATOS DE PAGO MÓVIL -->
+  <div id="pm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pm-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="pm-modal-title">📲 Pago Móvil Oficial — HERNANBOT</h3>
+        <button type="button" id="btn-close-pm-modal" class="icon-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="pm-box">
+        <div class="pm-box-head">
+          <strong>Toca cualquier dato para copiarlo:</strong>
+          <button type="button" class="btn-copy-all" id="btn-copy-pm-modal">📋 Pegado Rápido</button>
+        </div>
+        <div class="pm-rows">
+          <div class="pm-row">
+            <span>Banco:</span>
+            <div>
+              <strong>0102 — Banco de Venezuela</strong>
+              <button type="button" class="btn-mini-copy" data-copy-val="0102">Copiar</button>
+            </div>
+          </div>
+          <div class="pm-row">
+            <span>Cédula:</span>
+            <div>
+              <strong>V-29.958.255</strong>
+              <button type="button" class="btn-mini-copy" data-copy-val="29958255">Copiar</button>
+            </div>
+          </div>
+          <div class="pm-row">
+            <span>Teléfono:</span>
+            <div>
+              <strong>0412-4262568</strong>
+              <button type="button" class="btn-mini-copy" data-copy-val="04124262568">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="pm-modal-note">Una vez realizado tu Pago Móvil, envíanos el comprobante o número de referencia a nuestro WhatsApp para despachar tu juego o recarga al instante.</p>
+
+      <div class="modal-footer">
+        <a id="btn-send-capture-wa" href="#" target="_blank" rel="noopener" class="btn-wa-submit" style="text-align: center; text-decoration: none;">
+          💬 Enviar Comprobante al WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">Copiado</div>
+
+  <script src="datos-catalogo.js"></script>
+  <script src="datos-vandal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
