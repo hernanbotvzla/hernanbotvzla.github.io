@@ -125,9 +125,9 @@ h1, h2, h3, .brand-title {
 }
 
 .status-pill.status-closed {
-  background: rgba(251, 191, 36, 0.14);
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.32);
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.45);
 }
 
 .status-dot {
@@ -303,8 +303,8 @@ h1, h2, h3, .brand-title {
   border: 1px solid var(--border-subtle);
 }
 
-.main-tabs-5 {
-  grid-template-columns: 1.35fr 1fr 0.95fr 1.15fr 0.95fr;
+.main-tabs-6 {
+  grid-template-columns: repeat(6, 1fr);
 }
 
 .store-install-banner {
@@ -561,7 +561,7 @@ h1, h2, h3, .brand-title {
   pointer-events: none;
 }
 
-#game-search, #classic-search {
+#game-search, #classic-search, .brand-search-input {
   width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -573,7 +573,7 @@ h1, h2, h3, .brand-title {
   outline: none;
 }
 
-#game-search:focus, #classic-search:focus {
+#game-search:focus, #classic-search:focus, .brand-search-input:focus {
   border-color: var(--accent-orange);
 }
 
@@ -1369,17 +1369,20 @@ h1, h2, h3, .brand-title {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-@media (max-width: 680px) {
-  .main-tabs, .main-tabs-5 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .main-tabs-5 .tab-btn:first-child {
-    grid-column: 1 / -1;
+@media (max-width: 720px) {
+  .main-tabs, .main-tabs-6 {
+    grid-template-columns: repeat(3, 1fr);
   }
   .quick-links, .quick-links-4 {
     grid-template-columns: repeat(2, 1fr);
   }
   .modal-backdrop {
     align-items: center;
+  }
+}
+
+@media (max-width: 460px) {
+  .main-tabs, .main-tabs-6 {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

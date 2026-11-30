@@ -36,7 +36,7 @@
           <div class="status-row">
             <span id="store-status-pill" class="status-pill status-open">
               <span class="status-dot"></span>
-              <span id="store-status-text">Tienda física en Ejido</span>
+              <span id="store-status-text">Horario de atención 10:30am a 7:00 pm</span>
             </span>
           </div>
           <h1 class="brand-title">HERNANBOT</h1>
@@ -49,7 +49,7 @@
         <div class="trust-icon">🛡️</div>
         <div class="trust-copy">
           <strong>Tienda Física en Ejido, Mérida (C.C. Matriz Plaza, Piso 1, Local 27)</strong>
-          <span>PS5 • PS4 • Switch • Xbox 360 • PS3 • PS2 • Wii • 3DS • DS • PSP • PC | Pago Móvil, Binance USDT y Efectivo.</span>
+          <span>Juegos y Servicio Técnico para consolas de videojuegos y pc</span>
         </div>
       </div>
 
@@ -82,36 +82,36 @@
       </div>
     </div>
 
-    <!-- PESTAÑAS DE NAVEGACIÓN PRINCIPAL (5 SECCIONES) -->
-    <nav class="main-tabs main-tabs-5" aria-label="Secciones de Hernanbot">
-      <button type="button" class="tab-btn active" data-tab="clasicos">💿 PS2•PS3•PSP•360•Nintendo</button>
-      <button type="button" class="tab-btn" data-tab="juegos">🎮 PS4 • PS5 • PC</button>
+    <!-- PESTAÑAS DE NAVEGACIÓN PRINCIPAL (6 SECCIONES) -->
+    <nav class="main-tabs main-tabs-6" aria-label="Secciones de Hernanbot">
+      <button type="button" class="tab-btn active" data-tab="playstation">🎮 PlayStation</button>
+      <button type="button" class="tab-btn" data-tab="xbox">❎ Xbox</button>
+      <button type="button" class="tab-btn" data-tab="nintendo">🍄 Nintendo</button>
       <button type="button" class="tab-btn" data-tab="recargas">🔥 Recargas</button>
       <button type="button" class="tab-btn" data-tab="soporte">🔓 Liberación &amp; PC</button>
       <button type="button" class="tab-btn" data-tab="sala">🕹️ Sala &amp; Local</button>
     </nav>
 
-    <!-- SECCIÓN NUEVA: CATÁLOGO COMPLETO CONSOLAS EN TIENDA POR SECCIONES -->
-    <section id="tab-clasicos" class="tab-panel active">
+    <!-- SECCIÓN 1: PLAYSTATION (PS2, PS3, PS4, PS5, PSP) -->
+    <section id="tab-playstation" class="tab-panel active">
       <div class="section-head">
         <div>
-          <h2>Catálogo por Consola: PS2 • PS3 • PSP • Xbox 360 • Wii • DS • 3DS • Switch</h2>
-          <p>Ordenado por consola y popularidad. <strong>100% disponibles en digital directo en nuestra tienda</strong> y títulos seleccionados en físico.</p>
+          <h2>Catálogo PlayStation: PS5 • PS4 • PS3 • PS2 • PSP</h2>
+          <p>Juegos digitales online (PS4/PS5) e instalación digital en tienda + formato físico (PS2/PS3/PSP).</p>
         </div>
       </div>
 
-      <!-- AVISO DE COMBOS + SALTO A LIBERACIÓN -->
       <div class="store-install-banner">
         <div class="store-install-text">
-          <strong>⚡ Instalación Digital en Tienda + Juegos Físicos + Liberación</strong>
-          <span>Trae tu consola, disco duro, pendrive o MicroSD al Local 27. ¡Armamos combos con descuento por paquete de juegos o llenado completo!</span>
+          <strong>⚡ Instalación Digital en Tienda + Cuentas PS4/PS5 + Liberación</strong>
+          <span>Trae tu PS2, PS3 o PSP al Local 27 para llenado de juegos y liberación, o pide tus juegos digitales de PS4/PS5 directo por WhatsApp.</span>
         </div>
         <div class="store-install-actions">
-          <button type="button" class="btn-primary-inline" data-custom-wa="Hola Hernanbot! Quiero cotizar un combo / llenado de juegos digitales en tienda para mi consola: ">
-            📦 Cotizar Combo por Cantidad
+          <button type="button" class="btn-primary-inline" data-custom-wa="Hola Hernanbot! Quiero cotizar juegos o combos de PlayStation: ">
+            📦 Cotizar Combo PlayStation
           </button>
-          <button type="button" class="btn-secondary" id="btn-jump-liberacion">
-            🔓 Ver Liberación de Consolas
+          <button type="button" class="btn-secondary js-jump-liberacion">
+            🔓 Ver Liberación
           </button>
         </div>
       </div>
@@ -119,77 +119,127 @@
       <div class="filters-bar">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="search" id="classic-search" placeholder="Buscar en las 8 consolas (ej. San Andreas, Tenkaichi 3, Mario, Pokémon, God of War, Zelda...)" autocomplete="off" />
+          <input type="search" id="search-playstation" class="brand-search-input" data-brand="playstation" placeholder="Buscar en PlayStation (ej. San Andreas, God of War, Spider-Man, FC 27...)" autocomplete="off" />
         </div>
-        <div class="platform-pills" id="classic-filters">
-          <button type="button" class="pill-btn active" data-classic-console="TODOS">🔥 Ver Todas las Secciones</button>
-          <button type="button" class="pill-btn" data-classic-console="PS2">PS2</button>
-          <button type="button" class="pill-btn" data-classic-console="PS3">PS3</button>
-          <button type="button" class="pill-btn" data-classic-console="PSP">PSP</button>
-          <button type="button" class="pill-btn" data-classic-console="Xbox 360">Xbox 360</button>
-          <button type="button" class="pill-btn" data-classic-console="Wii">Nintendo Wii</button>
-          <button type="button" class="pill-btn" data-classic-console="DS">Nintendo DS</button>
-          <button type="button" class="pill-btn" data-classic-console="3DS">Nintendo 3DS</button>
-          <button type="button" class="pill-btn" data-classic-console="Switch">Nintendo Switch</button>
+        <div class="platform-pills" id="filters-playstation" data-brand-filters="playstation">
+          <button type="button" class="pill-btn active" data-brand="playstation" data-console="TODOS">🔥 Todo PlayStation</button>
+          <button type="button" class="pill-btn" data-brand="playstation" data-console="PS5">PS5</button>
+          <button type="button" class="pill-btn" data-brand="playstation" data-console="PS4">PS4</button>
+          <button type="button" class="pill-btn" data-brand="playstation" data-console="PS3">PS3</button>
+          <button type="button" class="pill-btn" data-brand="playstation" data-console="PS2">PS2</button>
+          <button type="button" class="pill-btn" data-brand="playstation" data-console="PSP">PSP</button>
         </div>
       </div>
 
       <div class="catalog-counter-row">
-        <span id="classic-results-count">Mostrando secciones por consola</span>
+        <span id="count-playstation">Cargando catálogo PlayStation...</span>
       </div>
 
-      <div id="clasicos-grid" class="console-sections-wrap"></div>
+      <div id="grid-playstation" class="console-sections-wrap"></div>
 
-      <div id="classic-load-more-wrap" class="load-more-wrap hidden">
-        <button type="button" id="btn-load-more-classics" class="btn-load-more">
-          ⬇️ Cargar más títulos del catálogo
-        </button>
-      </div>
-
-      <div class="custom-request-box">
-        <div>
-          <strong>¿Buscas otro juego de PS2, PS3, Xbox 360, Wii, DS, 3DS, PSP o Switch?</strong>
-          <p>Manejamos miles de ROMs/ISOs verificadas en tienda para instalación digital inmediata y encargos en físico.</p>
-        </div>
-        <button type="button" class="btn-secondary" data-custom-wa="Hola Hernanbot! Estoy buscando este juego (digital en tienda o físico) y quiero saber disponibilidad: ">
-          Pedir cualquier título por WhatsApp
+      <div id="loadmore-wrap-playstation" class="load-more-wrap hidden">
+        <button type="button" id="loadmore-btn-playstation" class="btn-load-more" data-loadmore-brand="playstation">
+          ⬇️ Cargar más títulos de PlayStation
         </button>
       </div>
     </section>
 
-    <!-- SECCIÓN 2: JUEGOS DIGITALES ONLINE (PS4, PS5, PC, XBOX SERIES) -->
-    <section id="tab-juegos" class="tab-panel">
+    <!-- SECCIÓN 2: XBOX (XBOX 360 + XBOX DIGITAL) -->
+    <section id="tab-xbox" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2>Juegos Digitales Online (PS4 • PS5 • Xbox Series • Switch • PC)</h2>
-          <p>Cuentas primarias/secundarias y códigos digitales con entrega por WhatsApp y garantía de tienda física.</p>
+          <h2>Catálogo Xbox: Xbox 360 &amp; Xbox Digital</h2>
+          <p>Juegos de Xbox 360 en digital directo en tienda y formato físico, además de títulos digitales para Xbox One / Series.</p>
+        </div>
+      </div>
+
+      <div class="store-install-banner">
+        <div class="store-install-text">
+          <strong>⚡ Llenado de Disco Duro / RGH Xbox 360 + Juegos Digitales</strong>
+          <span>Trae tu Xbox 360 o disco duro al Local 27 para instalar Aurora y juegos por paquete, o consulta códigos digitales Xbox.</span>
+        </div>
+        <div class="store-install-actions">
+          <button type="button" class="btn-primary-inline" data-custom-wa="Hola Hernanbot! Quiero cotizar juegos o llenado para Xbox 360 / Xbox: ">
+            📦 Cotizar Combo Xbox
+          </button>
+          <button type="button" class="btn-secondary js-jump-liberacion">
+            🔓 Ver Liberación RGH
+          </button>
         </div>
       </div>
 
       <div class="filters-bar">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input type="search" id="game-search" placeholder="Buscar juego online (ej. FC 27, GTA V, Spider-Man 2, Black Ops 6...)" autocomplete="off" />
+          <input type="search" id="search-xbox" class="brand-search-input" data-brand="xbox" placeholder="Buscar en Xbox (ej. Gears of War, Halo, GTA, Black Ops II, Forza...)" autocomplete="off" />
         </div>
-        <div class="platform-pills" id="platform-filters">
-          <button type="button" class="pill-btn active" data-platform="TODOS">Todos</button>
-          <button type="button" class="pill-btn" data-platform="PS5">PS5</button>
-          <button type="button" class="pill-btn" data-platform="PS4">PS4</button>
-          <button type="button" class="pill-btn" data-platform="Switch">Switch</button>
-          <button type="button" class="pill-btn" data-platform="Xbox">Xbox</button>
-          <button type="button" class="pill-btn" data-platform="PC">PC</button>
+        <div class="platform-pills" id="filters-xbox" data-brand-filters="xbox">
+          <button type="button" class="pill-btn active" data-brand="xbox" data-console="TODOS">🔥 Todo Xbox</button>
+          <button type="button" class="pill-btn" data-brand="xbox" data-console="Xbox 360">Xbox 360</button>
+          <button type="button" class="pill-btn" data-brand="xbox" data-console="Xbox Online">Xbox One / Series</button>
         </div>
       </div>
 
-      <div id="juegos-grid" class="cards-grid"></div>
+      <div class="catalog-counter-row">
+        <span id="count-xbox">Cargando catálogo Xbox...</span>
+      </div>
 
-      <div class="custom-request-box">
+      <div id="grid-xbox" class="console-sections-wrap"></div>
+
+      <div id="loadmore-wrap-xbox" class="load-more-wrap hidden">
+        <button type="button" id="loadmore-btn-xbox" class="btn-load-more" data-loadmore-brand="xbox">
+          ⬇️ Cargar más títulos de Xbox
+        </button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: NINTENDO (WII, DS, 3DS, SWITCH) -->
+    <section id="tab-nintendo" class="tab-panel">
+      <div class="section-head">
         <div>
-          <strong>¿No ves el juego que quieres en esta lista?</strong>
-          <p>Tenemos cientos de títulos para PS4, PS5, Xbox, Switch y PC bajo pedido inmediato.</p>
+          <h2>Catálogo Nintendo: Wii • DS • 3DS • Switch</h2>
+          <p>Ordenado por consola y popularidad. Instalación digital directa en tienda, tarjetas R4/MicroSD y títulos físicos seleccionados.</p>
         </div>
-        <button type="button" class="btn-secondary" data-custom-wa="Hola Hernanbot! Estoy buscando este juego digital y quiero saber disponibilidad y precio: ">
-          Pedir otro título por WhatsApp
+      </div>
+
+      <div class="store-install-banner">
+        <div class="store-install-text">
+          <strong>⚡ Magia Switch • Luma3DS • USB Loader Wii • R4 DS</strong>
+          <span>Trae tu consola Nintendo o memoria al Local 27 para liberación y carga completa de juegos.</span>
+        </div>
+        <div class="store-install-actions">
+          <button type="button" class="btn-primary-inline" data-custom-wa="Hola Hernanbot! Quiero cotizar juegos o combos de Nintendo (Wii / DS / 3DS / Switch): ">
+            📦 Cotizar Combo Nintendo
+          </button>
+          <button type="button" class="btn-secondary js-jump-liberacion">
+            🔓 Ver Liberación Nintendo
+          </button>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="search-nintendo" class="brand-search-input" data-brand="nintendo" placeholder="Buscar en Nintendo (ej. Mario Kart, Zelda, Pokémon, Smash Bros...)" autocomplete="off" />
+        </div>
+        <div class="platform-pills" id="filters-nintendo" data-brand-filters="nintendo">
+          <button type="button" class="pill-btn active" data-brand="nintendo" data-console="TODOS">🔥 Todo Nintendo</button>
+          <button type="button" class="pill-btn" data-brand="nintendo" data-console="Wii">Nintendo Wii</button>
+          <button type="button" class="pill-btn" data-brand="nintendo" data-console="DS">Nintendo DS</button>
+          <button type="button" class="pill-btn" data-brand="nintendo" data-console="3DS">Nintendo 3DS</button>
+          <button type="button" class="pill-btn" data-brand="nintendo" data-console="Switch">Nintendo Switch</button>
+        </div>
+      </div>
+
+      <div class="catalog-counter-row">
+        <span id="count-nintendo">Cargando catálogo Nintendo...</span>
+      </div>
+
+      <div id="grid-nintendo" class="console-sections-wrap"></div>
+
+      <div id="loadmore-wrap-nintendo" class="load-more-wrap hidden">
+        <button type="button" id="loadmore-btn-nintendo" class="btn-load-more" data-loadmore-brand="nintendo">
+          ⬇️ Cargar más títulos de Nintendo
         </button>
       </div>
     </section>

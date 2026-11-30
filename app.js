@@ -1,33 +1,39 @@
 (function () {
   const data = window.HERNANBOT_DATA;
   const cart = [];
-  let selectedPlatform = "TODOS";
-  let searchQuery = "";
-  let selectedClassicConsole = "TODOS";
-  let classicSearchQuery = "";
-  let classicVisibleLimit = 24;
   let activeCurrency = "USD"; // "USD" o "VES"
   let currentRateBs = data.tienda.tasaConfig.tasaRespaldoUsdtBs || 1090;
 
-  // Fusiona el Top curado local + los 726 títulos de Vandal sin duplicados
+  // Estado independiente para cada pestaña de marca
+  const brandState = {
+    playstation: { console: "TODOS", search: "", limit: 24 },
+    xbox: { console: "TODOS", search: "", limit: 24 },
+    nintendo: { console: "TODOS", search: "", limit: 24 }
+  };
+
+  function normTitle(t) {
+    return String(t || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+  // Catálogo unificado de las 8 consolas (Top local + 726 Vandal sin duplicados)
   const allConsolesCatalog = (function buildUnifiedCatalog() {
-    const baseList = (data.catalogoConsolasTienda || []).map((item) => ({ ...item, consolas: [...item.consolas] }));
+    const baseList = (data.catalogoConsolasTienda || []).map((item) => ({
+      ...item,
+      consolas: [...item.consolas]
+    }));
     const vandalList = window.HERNANBOT_VANDAL_GAMES || [];
     const seenMap = new Map();
 
-    const norm = (t) =>
-      String(t || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]/g, "");
-
     baseList.forEach((item) => {
-      seenMap.set(norm(item.titulo), item);
+      seenMap.set(normTitle(item.titulo), item);
     });
 
     vandalList.forEach((vItem) => {
-      const k = norm(vItem.titulo);
+      const k = normTitle(vItem.titulo);
       if (seenMap.has(k)) {
         const existing = seenMap.get(k);
         vItem.consolas.forEach((c) => {
@@ -42,6 +48,27 @@
 
     return baseList;
   })();
+
+  // Configuración de secciones por marca
+  const BRAND_SECTIONS = {
+    playstation: [
+      { key: "PS5", label: "PlayStation 5 (PS5)", badge: "🎮 PS5 Digital", source: "online", platform: "PS5" },
+      { key: "PS4", label: "PlayStation 4 (PS4)", badge: "🎮 PS4 Digital", source: "online", platform: "PS4" },
+      { key: "PS3", label: "PlayStation 3 (PS3)", badge: "⚡ Sony PS3", source: "store", console: "PS3" },
+      { key: "PS2", label: "PlayStation 2 (PS2)", badge: "💿 Sony PS2", source: "store", console: "PS2" },
+      { key: "PSP", label: "PlayStation Portable (PSP)", badge: "🚀 Portátil PSP", source: "store", console: "PSP" }
+    ],
+    xbox: [
+      { key: "Xbox 360", label: "Xbox 360", badge: "🟢 Xbox 360", source: "store", console: "Xbox 360" },
+      { key: "Xbox Online", label: "Xbox One / Series (Digital)", badge: "❎ Xbox Digital", source: "online", platform: "Xbox" }
+    ],
+    nintendo: [
+      { key: "Wii", label: "Nintendo Wii", badge: "🎯 Nintendo Wii", source: "store", console: "Wii" },
+      { key: "DS", label: "Nintendo DS", badge: "📱 Nintendo DS", source: "store", console: "DS" },
+      { key: "3DS", label: "Nintendo 3DS", badge: "✨ Nintendo 3DS", source: "store", console: "3DS" },
+      { key: "Switch", label: "Nintendo Switch", badge: "🍄 Nintendo Switch", source: "store", console: "Switch" }
+    ]
+  };
 
   function buildWaLink(message) {
     return `https://wa.me/${data.tienda.whatsapp}?text=${encodeURIComponent(message)}`;
@@ -85,28 +112,9 @@
     return formatBs(usd * currentRateBs);
   }
 
-  // Orden exacto de secciones de consolas solicitado
-  const CONSOLE_SECTIONS = [
-    { key: "PS2", label: "PlayStation 2 (PS2)", badge: "💿 Sony PS2", icon: "🎮" },
-    { key: "PS3", label: "PlayStation 3 (PS3)", badge: "⚡ Sony PS3", icon: "🎮" },
-    { key: "PSP", label: "PlayStation Portable (PSP)", badge: "🚀 Portátil PSP", icon: "🔋" },
-    { key: "Xbox 360", label: "Xbox 360", badge: "🟢 Microsoft 360", icon: "❎" },
-    { key: "Wii", label: "Nintendo Wii", badge: "🎯 Nintendo Wii", icon: "🕹️" },
-    { key: "DS", label: "Nintendo DS", badge: "📱 Nintendo DS", icon: "👾" },
-    { key: "3DS", label: "Nintendo 3DS", badge: "✨ Nintendo 3DS", icon: "👾" },
-    { key: "Switch", label: "Nintendo Switch", badge: "🍄 Nintendo Switch", icon: "🔥" }
-  ];
-
-  // Construye las opciones de compra para cada juego clásico/Switch según la consola de su sección
   function buildClassicModalidades(item, targetConsole) {
     const tarifas = data.tienda.tarifasTiendaClasicos;
-    const focusConsole =
-      targetConsole ||
-      (selectedClassicConsole !== "TODOS" && item.consolas.includes(selectedClassicConsole)
-        ? selectedClassicConsole
-        : null);
-
-    const cons = focusConsole ? [focusConsole] : item.consolas;
+    const cons = targetConsole ? [targetConsole] : item.consolas;
 
     const opciones = [];
     const retroSet = ["PS2", "Wii", "PSP", "DS"];
@@ -135,7 +143,7 @@
       });
     }
     if (item.fisico) {
-      const targetLabel = focusConsole ? ` (${focusConsole})` : "";
+      const targetLabel = targetConsole ? ` (${targetConsole})` : "";
       opciones.push({
         tipo: `Formato Físico${targetLabel}`,
         precio: tarifas.fisicoPrecio
@@ -145,61 +153,29 @@
     return opciones;
   }
 
-  // Consulta directa de Tasa USDT en Binance P2P (vía CriptoYa con respaldo DolarApi)
-  async function initExchangeRate() {
-    const indicator = document.getElementById("rate-indicator");
-    const cfg = data.tienda.tasaConfig;
-    const extraBs = Number(cfg.recargoSeguridadBs) || 0;
-
-    if (!cfg.usarTasaUsdtEnVivo) {
-      currentRateBs = cfg.tasaRespaldoUsdtBs + extraBs;
-      indicator.textContent = `⚡ Tasa USDT: ${formatBs(currentRateBs)}`;
-      renderClasicos();
-      renderRecargas();
-      renderJuegos();
-      updateCartUI();
-      return;
+  function getSectionItems(sec, query) {
+    const q = (query || "").trim().toLowerCase();
+    if (sec.source === "online") {
+      return (data.juegos || []).filter((j) => {
+        const matchPlat = j.plataformas.includes(sec.platform);
+        const matchQ =
+          !q ||
+          j.titulo.toLowerCase().includes(q) ||
+          j.genero.toLowerCase().includes(q);
+        return matchPlat && matchQ;
+      });
     }
-
-    let fetchedRate = null;
-
-    try {
-      const resCy = await fetch("https://criptoya.com/api/binancep2p/USDT/VES/1");
-      if (resCy.ok) {
-        const jsonCy = await resCy.json();
-        const p2pBid = Number(jsonCy.totalBid || jsonCy.bid || jsonCy.ask);
-        if (p2pBid > 0) {
-          fetchedRate = p2pBid;
-        }
-      }
-    } catch (_) {}
-
-    if (!fetchedRate) {
-      try {
-        const resDa = await fetch("https://ve.dolarapi.com/v1/dolares");
-        if (resDa.ok) {
-          const list = await resDa.json();
-          const par = list.find((item) => item.fuente === "paralelo");
-          if (par && Number(par.promedio) > 0) {
-            fetchedRate = Number(par.promedio);
-          }
-        }
-      } catch (_) {}
-    }
-
-    if (fetchedRate && fetchedRate > 0) {
-      currentRateBs = fetchedRate + extraBs;
-    } else {
-      currentRateBs = cfg.tasaRespaldoUsdtBs + extraBs;
-    }
-
-    indicator.textContent = `⚡ Tasa USDT: ${formatBs(currentRateBs)}`;
-    renderClasicos();
-    renderRecargas();
-    renderJuegos();
-    updateCartUI();
+    return allConsolesCatalog.filter((item) => {
+      const matchCon = item.consolas.includes(sec.console);
+      const matchQ =
+        !q ||
+        item.titulo.toLowerCase().includes(q) ||
+        item.genero.toLowerCase().includes(q);
+      return matchCon && matchQ;
+    });
   }
 
+  // Horario Venezuela (UTC-4): 10:30 AM a 7:00 PM -> Verde dentro de horario, Rojo fuera de horario
   function updateStoreStatus() {
     const now = new Date();
     const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -212,13 +188,58 @@
       currentMinutes >= data.tienda.aperturaMinutos &&
       currentMinutes < data.tienda.cierreMinutos;
 
+    text.textContent = "Horario de atención 10:30am a 7:00 pm";
     if (isOpen) {
       pill.classList.remove("status-closed");
-      text.textContent = "Local Abierto en Ejido • Pedidos Online Activos";
+      pill.classList.add("status-open");
     } else {
+      pill.classList.remove("status-open");
       pill.classList.add("status-closed");
-      text.textContent = "Local cierra 7:00 PM • Recargas y WhatsApp Activos";
     }
+  }
+
+  async function initExchangeRate() {
+    const indicator = document.getElementById("rate-indicator");
+    const cfg = data.tienda.tasaConfig;
+    const extraBs = Number(cfg.recargoSeguridadBs) || 0;
+
+    if (!cfg.usarTasaUsdtEnVivo) {
+      currentRateBs = cfg.tasaRespaldoUsdtBs + extraBs;
+      indicator.textContent = `⚡ Tasa USDT: ${formatBs(currentRateBs)}`;
+      renderAllBrands();
+      renderRecargas();
+      updateCartUI();
+      return;
+    }
+
+    let fetchedRate = null;
+
+    try {
+      const resCy = await fetch("https://criptoya.com/api/binancep2p/USDT/VES/1");
+      if (resCy.ok) {
+        const jsonCy = await resCy.json();
+        const p2pBid = Number(jsonCy.totalBid || jsonCy.bid || jsonCy.ask);
+        if (p2pBid > 0) fetchedRate = p2pBid;
+      }
+    } catch (_) {}
+
+    if (!fetchedRate) {
+      try {
+        const resDa = await fetch("https://ve.dolarapi.com/v1/dolares");
+        if (resDa.ok) {
+          const list = await resDa.json();
+          const par = list.find((item) => item.fuente === "paralelo");
+          if (par && Number(par.promedio) > 0) fetchedRate = Number(par.promedio);
+        }
+      } catch (_) {}
+    }
+
+    currentRateBs = fetchedRate && fetchedRate > 0 ? fetchedRate + extraBs : cfg.tasaRespaldoUsdtBs + extraBs;
+
+    indicator.textContent = `⚡ Tasa USDT: ${formatBs(currentRateBs)}`;
+    renderAllBrands();
+    renderRecargas();
+    updateCartUI();
   }
 
   let toastTimer = null;
@@ -256,7 +277,7 @@
 
   function initStaticLinks() {
     document.getElementById("btn-wa-direct").href = buildWaLink(
-      "Hola Hernanbot! Vengo desde tu catálogo en Instagram y quiero hacer una consulta 🎮"
+      "Hola Hernanbot! Vengo desde tu catálogo y quiero hacer una consulta 🎮"
     );
     document.getElementById("btn-send-capture-wa").href = buildWaLink(
       "Hola Hernanbot! Ya realicé el Pago Móvil a tasa USDT, aquí te envío mi comprobante / referencia:"
@@ -279,16 +300,69 @@
       });
     });
 
-    const jumpLib = document.getElementById("btn-jump-liberacion");
-    if (jumpLib) {
-      jumpLib.addEventListener("click", () => {
+    document.querySelectorAll(".js-jump-liberacion").forEach((btn) => {
+      btn.addEventListener("click", () => {
         switchTab("soporte");
-        window.scrollTo({ top: 220, behavior: "smooth" });
+        window.scrollTo({ top: 200, behavior: "smooth" });
       });
-    }
+    });
   }
 
-  function renderClassicCard(item, idx, sectionConsoleKey) {
+  function renderOnlineGameCard(juego, platformKey) {
+    const plats = juego.plataformas
+      .map(
+        (p) =>
+          `<span class="plat-tag ${p === platformKey ? "plat-tag-active" : ""}">${p}</span>`
+      )
+      .join("");
+
+    const mods = juego.modalidades
+      .map((m, idx) => {
+        const mainP = formatDisplayPrice(m.precio);
+        const subP = formatSecondaryPrice(m.precio);
+        return `
+        <div class="option-row">
+          <span class="opt-label">${m.tipo}</span>
+          <div class="opt-right">
+            <div class="price-stack">
+              <span class="opt-price">${mainP}</span>
+              ${subP ? `<span class="opt-price-sub">${subP}</span>` : ""}
+            </div>
+            <button type="button" class="btn-add" data-add-type="juego" data-id="${juego.id}" data-idx="${idx}">
+              + Pedir
+            </button>
+          </div>
+        </div>
+      `;
+      })
+      .join("");
+
+    return `
+      <article class="product-card game-card">
+        <div>
+          <div class="game-cover-wrap" style="--cover-bg: url('${juego.imagen}')">
+            <img
+              src="${juego.imagen}"
+              alt="Portada de ${juego.titulo}"
+              class="game-cover-img"
+              loading="lazy"
+              onload="if(this.naturalWidth > this.naturalHeight * 1.15) this.parentElement.classList.add('cover-landscape');"
+              onerror="this.parentElement.classList.add('cover-fallback'); this.remove();"
+            />
+            <span class="card-badge floating-badge">${juego.destacado}</span>
+            <div class="floating-platforms">${plats}</div>
+          </div>
+          <div class="game-card-body">
+            <h3>${juego.titulo}</h3>
+            <p class="card-sub">${juego.genero}</p>
+          </div>
+        </div>
+        <div class="options-list game-options">${mods}</div>
+      </article>
+    `;
+  }
+
+  function renderStoreGameCard(item, idx, sectionConsoleKey) {
     const rankNum = idx + 1;
     const rankBadge =
       rankNum === 1
@@ -360,109 +434,95 @@
     `;
   }
 
-  function renderClasicos() {
-    const container = document.getElementById("clasicos-grid");
-    const countLabel = document.getElementById("classic-results-count");
-    const loadMoreWrap = document.getElementById("classic-load-more-wrap");
-    const loadMoreBtn = document.getElementById("btn-load-more-classics");
-    const q = classicSearchQuery.trim().toLowerCase();
+  function renderBrand(brandKey) {
+    const state = brandState[brandKey];
+    const sections = BRAND_SECTIONS[brandKey];
+    const container = document.getElementById(`grid-${brandKey}`);
+    const countLabel = document.getElementById(`count-${brandKey}`);
+    const loadMoreWrap = document.getElementById(`loadmore-wrap-${brandKey}`);
+    const loadMoreBtn = document.getElementById(`loadmore-btn-${brandKey}`);
 
-    const sectionsToRender =
-      selectedClassicConsole === "TODOS"
-        ? CONSOLE_SECTIONS
-        : CONSOLE_SECTIONS.filter((s) => s.key === selectedClassicConsole);
+    const selectedSec =
+      state.console === "TODOS"
+        ? null
+        : sections.find((s) => s.key === state.console);
 
-    // MODO 1: Una sola consola seleccionada (muestra todos sus juegos con paginación de 24)
-    if (selectedClassicConsole !== "TODOS") {
-      const sec = sectionsToRender[0];
-      const filtered = allConsolesCatalog.filter((item) => {
-        const matchesConsole = item.consolas.includes(sec.key);
-        const matchesSearch =
-          !q ||
-          item.titulo.toLowerCase().includes(q) ||
-          item.genero.toLowerCase().includes(q);
-        return matchesConsole && matchesSearch;
-      });
+    // MODO 1: Una sola consola seleccionada
+    if (selectedSec) {
+      const items = getSectionItems(selectedSec, state.search);
+      const visibleItems = items.slice(0, state.limit);
+      countLabel.textContent = `Mostrando ${visibleItems.length} de ${items.length} título(s) de ${selectedSec.label}`;
 
-      const visibleItems = filtered.slice(0, classicVisibleLimit);
-      countLabel.textContent = `Mostrando ${visibleItems.length} de ${filtered.length} título(s) de ${sec.label}`;
-
-      if (filtered.length > classicVisibleLimit) {
+      if (items.length > state.limit) {
         loadMoreWrap.classList.remove("hidden");
-        loadMoreBtn.textContent = `⬇️ Cargar más títulos de ${sec.key} (${filtered.length - visibleItems.length} restantes)`;
+        loadMoreBtn.textContent = `⬇️ Cargar más títulos de ${selectedSec.key} (${items.length - visibleItems.length} restantes)`;
       } else {
         loadMoreWrap.classList.add("hidden");
       }
 
-      if (filtered.length === 0) {
+      if (items.length === 0) {
         container.innerHTML = `
           <div class="cards-grid">
             <article class="product-card" style="grid-column: 1 / -1; text-align: center;">
-              <h3>¿Buscas "${classicSearchQuery}" para ${sec.label}?</h3>
-              <p class="card-sub">¡En tienda manejamos miles de títulos digitales listos para instalar y pedidos en físico!</p>
+              <h3>¿Buscas "${state.search}" para ${selectedSec.label}?</h3>
+              <p class="card-sub">¡En tienda tenemos miles de títulos disponibles! Consúltanos directo por WhatsApp.</p>
               <div>
-                <button type="button" class="btn-primary-inline" id="btn-ask-classic-missing">
-                  Consultar "${classicSearchQuery}" por WhatsApp
+                <button type="button" class="btn-primary-inline js-ask-brand-missing" data-q="${state.search}" data-con="${selectedSec.key}">
+                  Consultar "${state.search}" por WhatsApp
                 </button>
               </div>
             </article>
           </div>
         `;
-        const btnMissing = document.getElementById("btn-ask-classic-missing");
-        if (btnMissing) {
-          btnMissing.addEventListener("click", () => {
-            window.open(
-              buildWaLink(
-                `Hola Hernanbot! Estoy buscando el juego "${classicSearchQuery}" (${sec.key}) para instalar en tienda o en físico. ¿Lo tienen disponible?`
-              ),
-              "_blank",
-              "noopener"
-            );
-          });
-        }
         return;
       }
+
+      const cardsHtml = visibleItems
+        .map((it, idx) =>
+          selectedSec.source === "online"
+            ? renderOnlineGameCard(it, selectedSec.platform)
+            : renderStoreGameCard(it, idx, selectedSec.console)
+        )
+        .join("");
 
       container.innerHTML = `
         <div class="console-section-block">
           <div class="console-section-header">
             <div class="console-section-title">
-              <span class="console-sec-badge">${sec.badge}</span>
-              <h3>${sec.label}</h3>
+              <span class="console-sec-badge">${selectedSec.badge}</span>
+              <h3>${selectedSec.label}</h3>
             </div>
-            <button type="button" class="btn-sec-back" data-select-console="TODOS">← Ver todas las secciones</button>
+            <button type="button" class="btn-sec-back" data-brand="${brandKey}" data-select-console="TODOS">← Ver todas las consolas</button>
           </div>
-          <div class="cards-grid">
-            ${visibleItems.map((item, idx) => renderClassicCard(item, idx, sec.key)).join("")}
-          </div>
+          <div class="cards-grid">${cardsHtml}</div>
         </div>
       `;
       return;
     }
 
-    // MODO 2: Todas las secciones ordenadas (PS2 -> PS3 -> PSP -> Xbox 360 -> Wii -> DS -> 3DS -> Switch)
+    // MODO 2: Todas las secciones de la marca
     loadMoreWrap.classList.add("hidden");
-    let totalMatched = 0;
-    const perSectionPreview = q ? 12 : 6;
-    const sectionsHtml = [];
+    const q = state.search.trim();
+    const previewCount = q ? 12 : 6;
+    let totalCount = 0;
+    const htmlBlocks = [];
 
-    sectionsToRender.forEach((sec) => {
-      const items = allConsolesCatalog.filter((item) => {
-        const matchesConsole = item.consolas.includes(sec.key);
-        const matchesSearch =
-          !q ||
-          item.titulo.toLowerCase().includes(q) ||
-          item.genero.toLowerCase().includes(q) ||
-          sec.label.toLowerCase().includes(q);
-        return matchesConsole && matchesSearch;
-      });
-
+    sections.forEach((sec) => {
+      const items = getSectionItems(sec, state.search);
       if (items.length === 0) return;
-      totalMatched += items.length;
-      const previewItems = items.slice(0, perSectionPreview);
+      totalCount += items.length;
+      const previewItems = items.slice(0, previewCount);
 
-      sectionsHtml.push(`
-        <section class="console-section-block" id="sec-${sec.key.replace(/\s+/g, "-")}">
+      const cardsHtml = previewItems
+        .map((it, idx) =>
+          sec.source === "online"
+            ? renderOnlineGameCard(it, sec.platform)
+            : renderStoreGameCard(it, idx, sec.console)
+        )
+        .join("");
+
+      htmlBlocks.push(`
+        <section class="console-section-block">
           <div class="console-section-header">
             <div class="console-section-title">
               <span class="console-sec-badge">${sec.badge}</span>
@@ -471,51 +531,43 @@
             </div>
             ${
               items.length > previewItems.length
-                ? `<button type="button" class="btn-sec-see-all" data-select-console="${sec.key}">Ver los ${items.length} →</button>`
+                ? `<button type="button" class="btn-sec-see-all" data-brand="${brandKey}" data-select-console="${sec.key}">Ver los ${items.length} →</button>`
                 : ""
             }
           </div>
-          <div class="cards-grid">
-            ${previewItems.map((item, idx) => renderClassicCard(item, idx, sec.key)).join("")}
-          </div>
+          <div class="cards-grid">${cardsHtml}</div>
         </section>
       `);
     });
 
-    if (sectionsHtml.length === 0) {
+    if (htmlBlocks.length === 0) {
       countLabel.textContent = "0 coincidencias";
       container.innerHTML = `
         <div class="cards-grid">
           <article class="product-card" style="grid-column: 1 / -1; text-align: center;">
-            <h3>¿Buscas "${classicSearchQuery}" para tu consola?</h3>
-            <p class="card-sub">¡En tienda manejamos miles de títulos digitales listos para instalar y pedidos en físico!</p>
+            <h3>¿Buscas "${state.search}"?</h3>
+            <p class="card-sub">Escríbenos por WhatsApp y te cotizamos cualquier título al instante.</p>
             <div>
-              <button type="button" class="btn-primary-inline" id="btn-ask-classic-missing">
-                Consultar "${classicSearchQuery}" por WhatsApp
+              <button type="button" class="btn-primary-inline js-ask-brand-missing" data-q="${state.search}" data-con="${brandKey}">
+                Consultar "${state.search}" por WhatsApp
               </button>
             </div>
           </article>
         </div>
       `;
-      const btnMissing = document.getElementById("btn-ask-classic-missing");
-      if (btnMissing) {
-        btnMissing.addEventListener("click", () => {
-          window.open(
-            buildWaLink(
-              `Hola Hernanbot! Estoy buscando el juego "${classicSearchQuery}" para instalar en tienda o en físico. ¿Lo tienen disponible?`
-            ),
-            "_blank",
-            "noopener"
-          );
-        });
-      }
       return;
     }
 
     countLabel.textContent = q
-      ? `Resultados agrupados por consola (${totalMatched} coincidencias)`
-      : `8 secciones por consola (${allConsolesCatalog.length} títulos totales • Top ${perSectionPreview} por sección)`;
-    container.innerHTML = sectionsHtml.join("");
+      ? `${totalCount} coincidencia(s) agrupadas por consola`
+      : `${sections.length} secciones (${totalCount} títulos disponibles)`;
+    container.innerHTML = htmlBlocks.join("");
+  }
+
+  function renderAllBrands() {
+    renderBrand("playstation");
+    renderBrand("xbox");
+    renderBrand("nintendo");
   }
 
   function renderRecargas() {
@@ -589,110 +641,6 @@
               </div>
             </div>
             <div class="options-list game-options">${optionsHtml}</div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  function renderJuegos() {
-    const grid = document.getElementById("juegos-grid");
-    const filtered = data.juegos.filter((j) => {
-      const matchesPlat =
-        selectedPlatform === "TODOS" || j.plataformas.includes(selectedPlatform);
-      const q = searchQuery.trim().toLowerCase();
-      const matchesSearch =
-        !q ||
-        j.titulo.toLowerCase().includes(q) ||
-        j.genero.toLowerCase().includes(q) ||
-        j.plataformas.some((p) => p.toLowerCase().includes(q));
-      return matchesPlat && matchesSearch;
-    });
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `
-        <article class="product-card" style="grid-column: 1 / -1; text-align: center;">
-          <h3>No encontramos "${searchQuery}" en pantalla, ¡pero seguro lo tenemos!</h3>
-          <p class="card-sub">Escríbenos por WhatsApp y te cotizamos cualquier título digital al instante.</p>
-          <div>
-            <button type="button" class="btn-primary-inline" id="btn-ask-missing">
-              Consultar "${searchQuery}" por WhatsApp
-            </button>
-          </div>
-        </article>
-      `;
-      const btnAsk = document.getElementById("btn-ask-missing");
-      if (btnAsk) {
-        btnAsk.addEventListener("click", () => {
-          window.open(
-            buildWaLink(`Hola Hernanbot! Estoy buscando el juego digital "${searchQuery}" (${selectedPlatform}). ¿Lo tienen disponible?`),
-            "_blank",
-            "noopener"
-          );
-        });
-      }
-      return;
-    }
-
-    grid.innerHTML = filtered
-      .map((juego) => {
-        const plats = juego.plataformas
-          .map((p) => `<span class="plat-tag">${p}</span>`)
-          .join("");
-
-        const mods = juego.modalidades
-          .map((m, idx) => {
-            const mainP = formatDisplayPrice(m.precio);
-            const subP = formatSecondaryPrice(m.precio);
-            return `
-            <div class="option-row">
-              <span class="opt-label">${m.tipo}</span>
-              <div class="opt-right">
-                <div class="price-stack">
-                  <span class="opt-price">${mainP}</span>
-                  ${subP ? `<span class="opt-price-sub">${subP}</span>` : ""}
-                </div>
-                <button type="button" class="btn-add" data-add-type="juego" data-id="${juego.id}" data-idx="${idx}">
-                  + Pedir
-                </button>
-              </div>
-            </div>
-          `;
-          })
-          .join("");
-
-        const coverHtml = juego.imagen
-          ? `
-            <div class="game-cover-wrap" style="--cover-bg: url('${juego.imagen}')">
-              <img
-                src="${juego.imagen}"
-                alt="Portada de ${juego.titulo}"
-                class="game-cover-img"
-                loading="lazy"
-                onload="if(this.naturalWidth > this.naturalHeight * 1.15) this.parentElement.classList.add('cover-landscape');"
-                onerror="this.parentElement.classList.add('cover-fallback'); this.remove();"
-              />
-              <span class="card-badge floating-badge">${juego.destacado}</span>
-              <div class="floating-platforms">${plats}</div>
-            </div>
-          `
-          : `
-            <div class="game-cover-wrap cover-fallback">
-              <span class="card-badge floating-badge">${juego.destacado}</span>
-              <div class="floating-platforms">${plats}</div>
-            </div>
-          `;
-
-        return `
-          <article class="product-card game-card">
-            <div>
-              ${coverHtml}
-              <div class="game-card-body">
-                <h3>${juego.titulo}</h3>
-                <p class="card-sub">${juego.genero}</p>
-              </div>
-            </div>
-            <div class="options-list game-options">${mods}</div>
           </article>
         `;
       })
@@ -878,77 +826,83 @@
         document.querySelectorAll(".curr-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeCurrency = btn.getAttribute("data-currency");
-        renderClasicos();
+        renderAllBrands();
         renderRecargas();
-        renderJuegos();
       });
     });
 
-    // Tabs
+    // Main Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         switchTab(btn.getAttribute("data-tab"));
       });
     });
 
-    // Classic console search & filter pills
-    document.getElementById("classic-search").addEventListener("input", (e) => {
-      classicSearchQuery = e.target.value;
-      classicVisibleLimit = 24;
-      renderClasicos();
+    // Brand search inputs
+    document.querySelectorAll(".brand-search-input").forEach((inp) => {
+      inp.addEventListener("input", (e) => {
+        const b = inp.getAttribute("data-brand");
+        brandState[b].search = e.target.value;
+        brandState[b].limit = 24;
+        renderBrand(b);
+      });
     });
 
-    document.getElementById("classic-filters").addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill-btn");
-      if (!btn) return;
-      document
-        .querySelectorAll("#classic-filters .pill-btn")
-        .forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedClassicConsole = btn.getAttribute("data-classic-console");
-      classicVisibleLimit = 24;
-      renderClasicos();
+    // Brand console filter pills
+    document.querySelectorAll("[data-brand-filters]").forEach((bar) => {
+      bar.addEventListener("click", (e) => {
+        const pill = e.target.closest(".pill-btn");
+        if (!pill) return;
+        const b = pill.getAttribute("data-brand");
+        const con = pill.getAttribute("data-console");
+        bar.querySelectorAll(".pill-btn").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        brandState[b].console = con;
+        brandState[b].limit = 24;
+        renderBrand(b);
+      });
     });
 
-    document.getElementById("btn-load-more-classics").addEventListener("click", () => {
-      classicVisibleLimit += 24;
-      renderClasicos();
-    });
-
-    // Online Games search & filter pills
-    document.getElementById("game-search").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderJuegos();
-    });
-
-    document.getElementById("platform-filters").addEventListener("click", (e) => {
-      const btn = e.target.closest(".pill-btn");
-      if (!btn) return;
-      document
-        .querySelectorAll("#platform-filters .pill-btn")
-        .forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      selectedPlatform = btn.getAttribute("data-platform");
-      renderJuegos();
+    // Load more buttons
+    document.querySelectorAll("[data-loadmore-brand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const b = btn.getAttribute("data-loadmore-brand");
+        brandState[b].limit += 24;
+        renderBrand(b);
+      });
     });
 
     // Payment method change
     document.getElementById("payment-method").addEventListener("change", updatePaymentBoxVisibility);
 
-    // Delegated clicks (Add to cart + Section shortcuts + Copy buttons)
+    // Delegated clicks
     document.body.addEventListener("click", (e) => {
       const secBtn = e.target.closest("[data-select-console]");
       if (secBtn) {
+        const b = secBtn.getAttribute("data-brand");
         const target = secBtn.getAttribute("data-select-console");
-        selectedClassicConsole = target;
-        classicVisibleLimit = 24;
-        document
-          .querySelectorAll("#classic-filters .pill-btn")
-          .forEach((b) =>
-            b.classList.toggle("active", b.getAttribute("data-classic-console") === target)
-          );
-        renderClasicos();
-        document.getElementById("classic-filters").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        brandState[b].console = target;
+        brandState[b].limit = 24;
+        const filterBar = document.getElementById(`filters-${b}`);
+        if (filterBar) {
+          filterBar.querySelectorAll(".pill-btn").forEach((p) => {
+            p.classList.toggle("active", p.getAttribute("data-console") === target);
+          });
+          filterBar.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        renderBrand(b);
+        return;
+      }
+
+      const askBtn = e.target.closest(".js-ask-brand-missing");
+      if (askBtn) {
+        const q = askBtn.getAttribute("data-q");
+        const con = askBtn.getAttribute("data-con");
+        window.open(
+          buildWaLink(`Hola Hernanbot! Estoy buscando el juego "${q}" (${con}). ¿Lo tienen disponible?`),
+          "_blank",
+          "noopener"
+        );
         return;
       }
 
@@ -963,9 +917,7 @@
           const secCon = addBtn.getAttribute("data-console");
           const mods = buildClassicModalidades(item, secCon);
           const mod = mods[idx];
-          if (mod) {
-            addToCart(item.titulo, mod.tipo, mod.precio);
-          }
+          if (mod) addToCart(item.titulo, mod.tipo, mod.precio);
         } else if (type === "recarga") {
           const item = data.recargas.find((r) => r.id === id);
           const opt = item.opciones[idx];
@@ -991,8 +943,7 @@
 
     document.getElementById("btn-copy-pm-checkout").addEventListener("click", () => {
       const { bsTotal } = computeCartTotals();
-      const textToCopy =
-        bsTotal > 0 ? `${pegadoRapido} ${bsTotal.toFixed(2)}` : pegadoRapido;
+      const textToCopy = bsTotal > 0 ? `${pegadoRapido} ${bsTotal.toFixed(2)}` : pegadoRapido;
       copyText(textToCopy, "Datos de Pago Móvil");
     });
 
@@ -1000,7 +951,7 @@
       copyText(pegadoRapido, "0102 04124262568 29958255");
     });
 
-    // Pago Móvil standalone modal
+    // Modals
     document.getElementById("btn-open-pagomovil").addEventListener("click", () => {
       document.getElementById("pm-modal").classList.remove("hidden");
     });
@@ -1009,7 +960,6 @@
       document.getElementById("pm-modal").classList.add("hidden");
     });
 
-    // Cart Modal controls
     document.getElementById("btn-open-cart").addEventListener("click", () => {
       updatePaymentBoxVisibility();
       document.getElementById("cart-modal").classList.remove("hidden");
@@ -1059,9 +1009,8 @@
 
   updateStoreStatus();
   initStaticLinks();
-  renderClasicos();
+  renderAllBrands();
   renderRecargas();
-  renderJuegos();
   renderLiberacionYSoporte();
   setupEvents();
   initExchangeRate();
