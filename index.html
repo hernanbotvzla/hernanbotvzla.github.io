@@ -84,19 +84,19 @@
 
     <!-- PESTAÑAS DE NAVEGACIÓN PRINCIPAL (5 SECCIONES) -->
     <nav class="main-tabs main-tabs-5" aria-label="Secciones de Hernanbot">
-      <button type="button" class="tab-btn active" data-tab="clasicos">💿 360•PS3•PS2•Switch•Retro</button>
+      <button type="button" class="tab-btn active" data-tab="clasicos">💿 PS2•PS3•PSP•360•Nintendo</button>
       <button type="button" class="tab-btn" data-tab="juegos">🎮 PS4 • PS5 • PC</button>
       <button type="button" class="tab-btn" data-tab="recargas">🔥 Recargas</button>
       <button type="button" class="tab-btn" data-tab="soporte">🔓 Liberación &amp; PC</button>
       <button type="button" class="tab-btn" data-tab="sala">🕹️ Sala &amp; Local</button>
     </nav>
 
-    <!-- SECCIÓN NUEVA: CATÁLOGO COMPLETO CONSOLAS EN TIENDA (360, PS2, PS3, WII, DS, 3DS, PSP, SWITCH) -->
+    <!-- SECCIÓN NUEVA: CATÁLOGO COMPLETO CONSOLAS EN TIENDA POR SECCIONES -->
     <section id="tab-clasicos" class="tab-panel active">
       <div class="section-head">
         <div>
-          <h2>Catálogo en Tienda: Switch • Xbox 360 • PS3 • PS2 • Wii • 3DS • DS • PSP</h2>
-          <p>Ordenado desde los más populares. <strong>100% disponibles en digital directo en nuestra tienda</strong> y títulos seleccionados en formato físico.</p>
+          <h2>Catálogo por Consola: PS2 • PS3 • PSP • Xbox 360 • Wii • DS • 3DS • Switch</h2>
+          <p>Ordenado por consola y popularidad. <strong>100% disponibles en digital directo en nuestra tienda</strong> y títulos seleccionados en físico.</p>
         </div>
       </div>
 
@@ -122,23 +122,23 @@
           <input type="search" id="classic-search" placeholder="Buscar en las 8 consolas (ej. San Andreas, Tenkaichi 3, Mario, Pokémon, God of War, Zelda...)" autocomplete="off" />
         </div>
         <div class="platform-pills" id="classic-filters">
-          <button type="button" class="pill-btn active" data-classic-console="TODOS">🔥 Más Populares (Todos)</button>
-          <button type="button" class="pill-btn" data-classic-console="Switch">Switch</button>
-          <button type="button" class="pill-btn" data-classic-console="Xbox 360">Xbox 360</button>
-          <button type="button" class="pill-btn" data-classic-console="PS3">PS3</button>
+          <button type="button" class="pill-btn active" data-classic-console="TODOS">🔥 Ver Todas las Secciones</button>
           <button type="button" class="pill-btn" data-classic-console="PS2">PS2</button>
-          <button type="button" class="pill-btn" data-classic-console="Wii">Nintendo Wii</button>
-          <button type="button" class="pill-btn" data-classic-console="3DS">Nintendo 3DS</button>
-          <button type="button" class="pill-btn" data-classic-console="DS">Nintendo DS</button>
+          <button type="button" class="pill-btn" data-classic-console="PS3">PS3</button>
           <button type="button" class="pill-btn" data-classic-console="PSP">PSP</button>
+          <button type="button" class="pill-btn" data-classic-console="Xbox 360">Xbox 360</button>
+          <button type="button" class="pill-btn" data-classic-console="Wii">Nintendo Wii</button>
+          <button type="button" class="pill-btn" data-classic-console="DS">Nintendo DS</button>
+          <button type="button" class="pill-btn" data-classic-console="3DS">Nintendo 3DS</button>
+          <button type="button" class="pill-btn" data-classic-console="Switch">Nintendo Switch</button>
         </div>
       </div>
 
       <div class="catalog-counter-row">
-        <span id="classic-results-count">Mostrando los títulos más pedidos</span>
+        <span id="classic-results-count">Mostrando secciones por consola</span>
       </div>
 
-      <div id="clasicos-grid" class="cards-grid"></div>
+      <div id="clasicos-grid" class="console-sections-wrap"></div>
 
       <div id="classic-load-more-wrap" class="load-more-wrap hidden">
         <button type="button" id="btn-load-more-classics" class="btn-load-more">

@@ -350,6 +350,76 @@ h1, h2, h3, .brand-title {
   color: #ffb36b;
 }
 
+.console-sections-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.console-section-block {
+  background: rgba(15, 18, 29, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.console-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.console-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.console-section-title h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.console-sec-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  color: #fff;
+}
+
+.console-sec-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.btn-sec-see-all, .btn-sec-back {
+  appearance: none;
+  border: 1px solid var(--border-accent);
+  background: rgba(255, 106, 0, 0.14);
+  color: #ffd1a6;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-sec-see-all:hover, .btn-sec-back:hover {
+  background: var(--accent-grad);
+  color: #fff;
+}
+
 .load-more-wrap {
   margin-top: 18px;
   display: flex;

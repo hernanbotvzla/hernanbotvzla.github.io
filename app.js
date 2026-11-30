@@ -85,13 +85,28 @@
     return formatBs(usd * currentRateBs);
   }
 
-  // Construye las opciones de compra para cada juego clásico/Switch según sus consolas y filtro activo
-  function buildClassicModalidades(item) {
+  // Orden exacto de secciones de consolas solicitado
+  const CONSOLE_SECTIONS = [
+    { key: "PS2", label: "PlayStation 2 (PS2)", badge: "💿 Sony PS2", icon: "🎮" },
+    { key: "PS3", label: "PlayStation 3 (PS3)", badge: "⚡ Sony PS3", icon: "🎮" },
+    { key: "PSP", label: "PlayStation Portable (PSP)", badge: "🚀 Portátil PSP", icon: "🔋" },
+    { key: "Xbox 360", label: "Xbox 360", badge: "🟢 Microsoft 360", icon: "❎" },
+    { key: "Wii", label: "Nintendo Wii", badge: "🎯 Nintendo Wii", icon: "🕹️" },
+    { key: "DS", label: "Nintendo DS", badge: "📱 Nintendo DS", icon: "👾" },
+    { key: "3DS", label: "Nintendo 3DS", badge: "✨ Nintendo 3DS", icon: "👾" },
+    { key: "Switch", label: "Nintendo Switch", badge: "🍄 Nintendo Switch", icon: "🔥" }
+  ];
+
+  // Construye las opciones de compra para cada juego clásico/Switch según la consola de su sección
+  function buildClassicModalidades(item, targetConsole) {
     const tarifas = data.tienda.tarifasTiendaClasicos;
-    const cons =
-      selectedClassicConsole !== "TODOS" && item.consolas.includes(selectedClassicConsole)
-        ? [selectedClassicConsole]
-        : item.consolas;
+    const focusConsole =
+      targetConsole ||
+      (selectedClassicConsole !== "TODOS" && item.consolas.includes(selectedClassicConsole)
+        ? selectedClassicConsole
+        : null);
+
+    const cons = focusConsole ? [focusConsole] : item.consolas;
 
     const opciones = [];
     const retroSet = ["PS2", "Wii", "PSP", "DS"];
@@ -120,8 +135,7 @@
       });
     }
     if (item.fisico) {
-      const targetLabel =
-        selectedClassicConsole !== "TODOS" ? ` (${selectedClassicConsole})` : "";
+      const targetLabel = focusConsole ? ` (${focusConsole})` : "";
       opciones.push({
         tipo: `Formato Físico${targetLabel}`,
         precio: tarifas.fisicoPrecio
@@ -274,57 +288,221 @@
     }
   }
 
+  function renderClassicCard(item, idx, sectionConsoleKey) {
+    const rankNum = idx + 1;
+    const rankBadge =
+      rankNum === 1
+        ? `👑 #1 en ${sectionConsoleKey}`
+        : rankNum <= 5
+        ? `🔥 Top #${rankNum}`
+        : `⭐ #${rankNum}`;
+
+    const plats = item.consolas
+      .map(
+        (c) =>
+          `<span class="plat-tag ${c === sectionConsoleKey ? "plat-tag-active" : ""}">${c}</span>`
+      )
+      .join("");
+
+    const formatTag = item.fisico
+      ? "✓ 100% Digital en Tienda • Físico (Según stock)"
+      : "✓ 100% Digital Directo en Tienda";
+
+    const modalidades = buildClassicModalidades(item, sectionConsoleKey);
+    const modsHtml = modalidades
+      .map((m, mIdx) => {
+        const mainP = formatDisplayPrice(m.precio);
+        const subP = formatSecondaryPrice(m.precio);
+        return `
+        <div class="option-row">
+          <span class="opt-label">${m.tipo}</span>
+          <div class="opt-right">
+            <div class="price-stack">
+              <span class="opt-price">${mainP}</span>
+              ${subP ? `<span class="opt-price-sub">${subP}</span>` : ""}
+            </div>
+            <button type="button" class="btn-add" data-add-type="clasico" data-id="${item.id}" data-idx="${mIdx}" data-console="${sectionConsoleKey}">
+              + Pedir
+            </button>
+          </div>
+        </div>
+      `;
+      })
+      .join("");
+
+    const thumbAttr = item.imagenThumb ? `data-thumb="${item.imagenThumb}"` : "";
+
+    return `
+      <article class="product-card game-card">
+        <div>
+          <div class="game-cover-wrap" style="--cover-bg: url('${item.imagen}')">
+            <img
+              src="${item.imagen}"
+              ${thumbAttr}
+              alt="Portada de ${item.titulo}"
+              class="game-cover-img"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onload="if(this.naturalWidth > this.naturalHeight * 1.05 || this.naturalWidth < this.naturalHeight * 0.62) this.parentElement.classList.add('cover-landscape');"
+              onerror="if(this.dataset.thumb && !this.dataset.triedThumb){ this.dataset.triedThumb='1'; this.src=this.dataset.thumb; this.parentElement.style.setProperty('--cover-bg', 'url(' + this.dataset.thumb + ')'); } else { this.parentElement.classList.add('cover-fallback'); this.remove(); }"
+            />
+            <span class="card-badge floating-badge">${rankBadge}</span>
+            <div class="floating-platforms">${plats}</div>
+          </div>
+          <div class="game-card-body">
+            <h3>${item.titulo}</h3>
+            <p class="card-sub">${item.genero}</p>
+            <span class="format-pill">${formatTag}</span>
+          </div>
+        </div>
+        <div class="options-list game-options">${modsHtml}</div>
+      </article>
+    `;
+  }
+
   function renderClasicos() {
-    const grid = document.getElementById("clasicos-grid");
+    const container = document.getElementById("clasicos-grid");
     const countLabel = document.getElementById("classic-results-count");
     const loadMoreWrap = document.getElementById("classic-load-more-wrap");
     const loadMoreBtn = document.getElementById("btn-load-more-classics");
+    const q = classicSearchQuery.trim().toLowerCase();
 
-    const filtered = allConsolesCatalog.filter((item) => {
-      const matchesConsole =
-        selectedClassicConsole === "TODOS" ||
-        item.consolas.includes(selectedClassicConsole);
-      const q = classicSearchQuery.trim().toLowerCase();
-      const matchesSearch =
-        !q ||
-        item.titulo.toLowerCase().includes(q) ||
-        item.genero.toLowerCase().includes(q) ||
-        item.consolas.some((c) => c.toLowerCase().includes(q));
-      return matchesConsole && matchesSearch;
-    });
-
-    const visibleItems = filtered.slice(0, classicVisibleLimit);
-    const consoleSuffix =
+    const sectionsToRender =
       selectedClassicConsole === "TODOS"
-        ? "en las 8 consolas (ordenados desde los más populares)"
-        : `disponibles para ${selectedClassicConsole} (ordenados por popularidad)`;
-    countLabel.textContent = `Mostrando ${visibleItems.length} de ${filtered.length} título(s) ${consoleSuffix}`;
+        ? CONSOLE_SECTIONS
+        : CONSOLE_SECTIONS.filter((s) => s.key === selectedClassicConsole);
 
-    if (filtered.length > classicVisibleLimit) {
-      loadMoreWrap.classList.remove("hidden");
-      loadMoreBtn.textContent = `⬇️ Cargar más títulos (${filtered.length - visibleItems.length} restantes)`;
-    } else {
-      loadMoreWrap.classList.add("hidden");
+    // MODO 1: Una sola consola seleccionada (muestra todos sus juegos con paginación de 24)
+    if (selectedClassicConsole !== "TODOS") {
+      const sec = sectionsToRender[0];
+      const filtered = allConsolesCatalog.filter((item) => {
+        const matchesConsole = item.consolas.includes(sec.key);
+        const matchesSearch =
+          !q ||
+          item.titulo.toLowerCase().includes(q) ||
+          item.genero.toLowerCase().includes(q);
+        return matchesConsole && matchesSearch;
+      });
+
+      const visibleItems = filtered.slice(0, classicVisibleLimit);
+      countLabel.textContent = `Mostrando ${visibleItems.length} de ${filtered.length} título(s) de ${sec.label}`;
+
+      if (filtered.length > classicVisibleLimit) {
+        loadMoreWrap.classList.remove("hidden");
+        loadMoreBtn.textContent = `⬇️ Cargar más títulos de ${sec.key} (${filtered.length - visibleItems.length} restantes)`;
+      } else {
+        loadMoreWrap.classList.add("hidden");
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="cards-grid">
+            <article class="product-card" style="grid-column: 1 / -1; text-align: center;">
+              <h3>¿Buscas "${classicSearchQuery}" para ${sec.label}?</h3>
+              <p class="card-sub">¡En tienda manejamos miles de títulos digitales listos para instalar y pedidos en físico!</p>
+              <div>
+                <button type="button" class="btn-primary-inline" id="btn-ask-classic-missing">
+                  Consultar "${classicSearchQuery}" por WhatsApp
+                </button>
+              </div>
+            </article>
+          </div>
+        `;
+        const btnMissing = document.getElementById("btn-ask-classic-missing");
+        if (btnMissing) {
+          btnMissing.addEventListener("click", () => {
+            window.open(
+              buildWaLink(
+                `Hola Hernanbot! Estoy buscando el juego "${classicSearchQuery}" (${sec.key}) para instalar en tienda o en físico. ¿Lo tienen disponible?`
+              ),
+              "_blank",
+              "noopener"
+            );
+          });
+        }
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="console-section-block">
+          <div class="console-section-header">
+            <div class="console-section-title">
+              <span class="console-sec-badge">${sec.badge}</span>
+              <h3>${sec.label}</h3>
+            </div>
+            <button type="button" class="btn-sec-back" data-select-console="TODOS">← Ver todas las secciones</button>
+          </div>
+          <div class="cards-grid">
+            ${visibleItems.map((item, idx) => renderClassicCard(item, idx, sec.key)).join("")}
+          </div>
+        </div>
+      `;
+      return;
     }
 
-    if (filtered.length === 0) {
-      grid.innerHTML = `
-        <article class="product-card" style="grid-column: 1 / -1; text-align: center;">
-          <h3>¿Buscas "${classicSearchQuery}" para ${selectedClassicConsole === "TODOS" ? "tu consola" : selectedClassicConsole}?</h3>
-          <p class="card-sub">¡En tienda manejamos miles de títulos digitales listos para instalar y pedidos en físico!</p>
-          <div>
-            <button type="button" class="btn-primary-inline" id="btn-ask-classic-missing">
-              Consultar "${classicSearchQuery}" por WhatsApp
-            </button>
+    // MODO 2: Todas las secciones ordenadas (PS2 -> PS3 -> PSP -> Xbox 360 -> Wii -> DS -> 3DS -> Switch)
+    loadMoreWrap.classList.add("hidden");
+    let totalMatched = 0;
+    const perSectionPreview = q ? 12 : 6;
+    const sectionsHtml = [];
+
+    sectionsToRender.forEach((sec) => {
+      const items = allConsolesCatalog.filter((item) => {
+        const matchesConsole = item.consolas.includes(sec.key);
+        const matchesSearch =
+          !q ||
+          item.titulo.toLowerCase().includes(q) ||
+          item.genero.toLowerCase().includes(q) ||
+          sec.label.toLowerCase().includes(q);
+        return matchesConsole && matchesSearch;
+      });
+
+      if (items.length === 0) return;
+      totalMatched += items.length;
+      const previewItems = items.slice(0, perSectionPreview);
+
+      sectionsHtml.push(`
+        <section class="console-section-block" id="sec-${sec.key.replace(/\s+/g, "-")}">
+          <div class="console-section-header">
+            <div class="console-section-title">
+              <span class="console-sec-badge">${sec.badge}</span>
+              <h3>${sec.label}</h3>
+              <span class="console-sec-count">${items.length} juegos</span>
+            </div>
+            ${
+              items.length > previewItems.length
+                ? `<button type="button" class="btn-sec-see-all" data-select-console="${sec.key}">Ver los ${items.length} →</button>`
+                : ""
+            }
           </div>
-        </article>
+          <div class="cards-grid">
+            ${previewItems.map((item, idx) => renderClassicCard(item, idx, sec.key)).join("")}
+          </div>
+        </section>
+      `);
+    });
+
+    if (sectionsHtml.length === 0) {
+      countLabel.textContent = "0 coincidencias";
+      container.innerHTML = `
+        <div class="cards-grid">
+          <article class="product-card" style="grid-column: 1 / -1; text-align: center;">
+            <h3>¿Buscas "${classicSearchQuery}" para tu consola?</h3>
+            <p class="card-sub">¡En tienda manejamos miles de títulos digitales listos para instalar y pedidos en físico!</p>
+            <div>
+              <button type="button" class="btn-primary-inline" id="btn-ask-classic-missing">
+                Consultar "${classicSearchQuery}" por WhatsApp
+              </button>
+            </div>
+          </article>
+        </div>
       `;
       const btnMissing = document.getElementById("btn-ask-classic-missing");
       if (btnMissing) {
         btnMissing.addEventListener("click", () => {
           window.open(
             buildWaLink(
-              `Hola Hernanbot! Estoy buscando el juego "${classicSearchQuery}" (${selectedClassicConsole}) para instalar en tienda o en físico. ¿Lo tienen disponible?`
+              `Hola Hernanbot! Estoy buscando el juego "${classicSearchQuery}" para instalar en tienda o en físico. ¿Lo tienen disponible?`
             ),
             "_blank",
             "noopener"
@@ -334,79 +512,10 @@
       return;
     }
 
-    grid.innerHTML = visibleItems
-      .map((item, idx) => {
-        const rankNum = idx + 1;
-        const rankBadge =
-          rankNum === 1
-            ? "👑 #1 Más Popular"
-            : rankNum <= 5
-            ? `🔥 Top #${rankNum}`
-            : `⭐ #${rankNum} Popular`;
-
-        const plats = item.consolas
-          .map(
-            (c) =>
-              `<span class="plat-tag ${c === selectedClassicConsole ? "plat-tag-active" : ""}">${c}</span>`
-          )
-          .join("");
-
-        const formatTag = item.fisico
-          ? "✓ 100% Digital en Tienda • Físico (Según stock)"
-          : "✓ 100% Digital Directo en Tienda";
-
-        const modalidades = buildClassicModalidades(item);
-        const modsHtml = modalidades
-          .map((m, mIdx) => {
-            const mainP = formatDisplayPrice(m.precio);
-            const subP = formatSecondaryPrice(m.precio);
-            return `
-            <div class="option-row">
-              <span class="opt-label">${m.tipo}</span>
-              <div class="opt-right">
-                <div class="price-stack">
-                  <span class="opt-price">${mainP}</span>
-                  ${subP ? `<span class="opt-price-sub">${subP}</span>` : ""}
-                </div>
-                <button type="button" class="btn-add" data-add-type="clasico" data-id="${item.id}" data-idx="${mIdx}">
-                  + Pedir
-                </button>
-              </div>
-            </div>
-          `;
-          })
-          .join("");
-
-        const thumbAttr = item.imagenThumb ? `data-thumb="${item.imagenThumb}"` : "";
-
-        return `
-          <article class="product-card game-card">
-            <div>
-              <div class="game-cover-wrap" style="--cover-bg: url('${item.imagen}')">
-                <img
-                  src="${item.imagen}"
-                  ${thumbAttr}
-                  alt="Portada de ${item.titulo}"
-                  class="game-cover-img"
-                  loading="lazy"
-                  referrerpolicy="no-referrer"
-                  onload="if(this.naturalWidth > this.naturalHeight * 1.05 || this.naturalWidth < this.naturalHeight * 0.62) this.parentElement.classList.add('cover-landscape');"
-                  onerror="if(this.dataset.thumb && !this.dataset.triedThumb){ this.dataset.triedThumb='1'; this.src=this.dataset.thumb; this.parentElement.style.setProperty('--cover-bg', 'url(' + this.dataset.thumb + ')'); } else { this.parentElement.classList.add('cover-fallback'); this.remove(); }"
-                />
-                <span class="card-badge floating-badge">${rankBadge}</span>
-                <div class="floating-platforms">${plats}</div>
-              </div>
-              <div class="game-card-body">
-                <h3>${item.titulo}</h3>
-                <p class="card-sub">${item.genero}</p>
-                <span class="format-pill">${formatTag}</span>
-              </div>
-            </div>
-            <div class="options-list game-options">${modsHtml}</div>
-          </article>
-        `;
-      })
-      .join("");
+    countLabel.textContent = q
+      ? `Resultados agrupados por consola (${totalMatched} coincidencias)`
+      : `8 secciones por consola (${allConsolesCatalog.length} títulos totales • Top ${perSectionPreview} por sección)`;
+    container.innerHTML = sectionsHtml.join("");
   }
 
   function renderRecargas() {
@@ -826,8 +935,23 @@
     // Payment method change
     document.getElementById("payment-method").addEventListener("change", updatePaymentBoxVisibility);
 
-    // Delegated clicks (Add to cart + Copy buttons)
+    // Delegated clicks (Add to cart + Section shortcuts + Copy buttons)
     document.body.addEventListener("click", (e) => {
+      const secBtn = e.target.closest("[data-select-console]");
+      if (secBtn) {
+        const target = secBtn.getAttribute("data-select-console");
+        selectedClassicConsole = target;
+        classicVisibleLimit = 24;
+        document
+          .querySelectorAll("#classic-filters .pill-btn")
+          .forEach((b) =>
+            b.classList.toggle("active", b.getAttribute("data-classic-console") === target)
+          );
+        renderClasicos();
+        document.getElementById("classic-filters").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
       const addBtn = e.target.closest(".btn-add");
       if (addBtn) {
         const type = addBtn.getAttribute("data-add-type");
@@ -836,7 +960,8 @@
 
         if (type === "clasico") {
           const item = allConsolesCatalog.find((c) => c.id === id);
-          const mods = buildClassicModalidades(item);
+          const secCon = addBtn.getAttribute("data-console");
+          const mods = buildClassicModalidades(item, secCon);
           const mod = mods[idx];
           if (mod) {
             addToCart(item.titulo, mod.tipo, mod.precio);
