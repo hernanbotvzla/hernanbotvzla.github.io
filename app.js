@@ -960,6 +960,79 @@
       document.getElementById("pm-modal").classList.add("hidden");
     });
 
+    // Panel Exclusivo de Empleados (con PIN y acceso por #empleado)
+    const empModal = document.getElementById("employee-modal");
+    const empLock = document.getElementById("emp-lock-screen");
+    const empDash = document.getElementById("emp-dashboard");
+    const empPinInput = document.getElementById("emp-pin-input");
+    const empPinErr = document.getElementById("emp-pin-error");
+
+    function openEmployeePanel() {
+      empModal.classList.remove("hidden");
+      if (sessionStorage.getItem("hb_emp_unlocked") === "1") {
+        empLock.classList.add("hidden");
+        empDash.classList.remove("hidden");
+      } else {
+        empLock.classList.remove("hidden");
+        empDash.classList.add("hidden");
+        empPinErr.classList.add("hidden");
+        empPinInput.value = "";
+        setTimeout(() => empPinInput.focus(), 50);
+      }
+    }
+
+    function tryUnlockEmployee() {
+      const expectedPin = String(data.tienda.pinEmpleado || "2026");
+      if (empPinInput.value.trim() === expectedPin) {
+        sessionStorage.setItem("hb_emp_unlocked", "1");
+        empPinErr.classList.add("hidden");
+        empLock.classList.add("hidden");
+        empDash.classList.remove("hidden");
+      } else {
+        empPinErr.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("btn-open-employee-panel").addEventListener("click", openEmployeePanel);
+    document.getElementById("btn-close-emp-modal").addEventListener("click", () => {
+      empModal.classList.add("hidden");
+    });
+    document.getElementById("btn-emp-unlock").addEventListener("click", tryUnlockEmployee);
+    empPinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tryUnlockEmployee();
+    });
+
+    if (window.location.hash === "#empleado") {
+      openEmployeePanel();
+    }
+
+    // Calculadora rápida de empleado
+    const empCalcInput = document.getElementById("emp-calc-usd");
+    const empCalcBs = document.getElementById("emp-calc-bs");
+    empCalcInput.addEventListener("input", () => {
+      const val = parseFloat(empCalcInput.value);
+      empCalcBs.textContent = !isNaN(val) && val > 0 ? formatBs(val * currentRateBs) : "Bs. 0,00";
+    });
+
+    // Plantillas rápidas de entrega para WhatsApp
+    const empTemplates = {
+      codigo:
+        "✅ ¡Pago verificado! Aquí tienes tu código digital de *HERNANBOT*:\n\n🔑 Código: [PEGAR_CODIGO_AQUI]\n\n¡Gracias por tu compra! Recuerda que somos tienda física en Ejido (C.C. Matriz Plaza, Piso 1, Local 27) 🎮",
+      recarga:
+        "✅ ¡Recarga completada con éxito en *HERNANBOT*!\n\n🆔 ID recargado: [ID_JUGADOR]\n💎 Paquete: [PAQUETE]\n\nRevisa dentro del juego, ya debe reflejarse al instante. ¡Gracias por confiar en nosotros! 🚀",
+      ps:
+        "✅ ¡Tu juego digital de PlayStation está listo en *HERNANBOT*! 🎮\n\n📧 Correo: [CORREO]\n🔑 Clave: [CLAVE]\n\n⚠️ Importante: Inicia sesión agregando un nuevo usuario en tu consola, activa según tu modalidad (Primaria/Secundaria) y no cambies los datos de la cuenta para mantener la garantía de tienda física."
+    };
+
+    document.querySelectorAll(".js-emp-copy-tpl").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-tpl");
+        if (empTemplates[key]) {
+          copyText(empTemplates[key], "Plantilla de entrega");
+        }
+      });
+    });
+
     document.getElementById("btn-open-cart").addEventListener("click", () => {
       updatePaymentBoxVisibility();
       document.getElementById("cart-modal").classList.remove("hidden");

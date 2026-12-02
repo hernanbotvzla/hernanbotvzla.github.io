@@ -42,6 +42,9 @@ window.HERNANBOT_DATA = {
       fisicoPrecio: "Consultar" // Stock de discos / cartuchos físicos en tienda
     },
 
+    // PIN DE ACCESO PARA EL PANEL INTERNO DE EMPLEADOS (Editable)
+    pinEmpleado: "2026",
+
     metodosPago: [
       "Pago Móvil — Banco de Venezuela (a Tasa USDT)",
       "Binance Pay (USDT directo)",

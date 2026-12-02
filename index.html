@@ -343,6 +343,7 @@
     <footer class="app-footer">
       <p><strong>HERNANBOT</strong> • Videojuegos, Liberación, Recargas y Computadoras en Ejido, Mérida</p>
       <p class="footer-sub">Atención rápida y garantizada por WhatsApp: <span id="footer-wa"></span></p>
+      <button type="button" id="btn-open-employee-panel" class="btn-employee-link">🔐 Panel Empleado</button>
     </footer>
   </main>
 
@@ -473,6 +474,90 @@
         <a id="btn-send-capture-wa" href="#" target="_blank" rel="noopener" class="btn-wa-submit" style="text-align: center; text-decoration: none;">
           💬 Enviar Comprobante al WhatsApp
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL EXCLUSIVO PARA EMPLEADOS -->
+  <div id="employee-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="emp-modal-title">
+    <div class="modal-sheet modal-sheet-wide">
+      <div class="modal-header">
+        <h3 id="emp-modal-title">🔐 Panel de Despacho — Personal HERNANBOT</h3>
+        <button type="button" id="btn-close-emp-modal" class="icon-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- PANTALLA DE PIN -->
+      <div id="emp-lock-screen" class="emp-lock-box">
+        <p class="emp-lock-desc">Uso exclusivo del equipo en tienda. Ingresa el PIN para abrir los accesos a proveedores y guías de despacho.</p>
+        <div class="emp-pin-row">
+          <input type="password" id="emp-pin-input" inputmode="numeric" maxlength="10" placeholder="PIN (ej. 2026)" />
+          <button type="button" id="btn-emp-unlock" class="btn-primary-inline">Entrar</button>
+        </div>
+        <p id="emp-pin-error" class="emp-error hidden">PIN incorrecto. Verifica con el administrador.</p>
+      </div>
+
+      <!-- CONTENIDO DESBLOQUEADO DEL EMPLEADO -->
+      <div id="emp-dashboard" class="emp-dashboard hidden">
+        <div class="emp-section">
+          <h4>⚡ Accesos Directos a Proveedores</h4>
+          <div class="emp-links-grid">
+            <a href="https://www.bitrefill.com/us/en/" target="_blank" rel="noopener" class="emp-link-card">
+              <strong>Bitrefill (Región USA)</strong>
+              <span>Gift Cards PSN, Steam, Roblox, Xbox y pines Razer Gold con Binance Pay</span>
+            </a>
+            <a href="https://www.eneba.com/" target="_blank" rel="noopener" class="emp-link-card">
+              <strong>Eneba</strong>
+              <span>Tarjetas PSN USA con descuento y llaves digitales PC / Xbox</span>
+            </a>
+            <a href="https://gold.razer.com/" target="_blank" rel="noopener" class="emp-link-card">
+              <strong>Razer Gold</strong>
+              <span>Billetera de saldo para recargas móviles y juegos</span>
+            </a>
+            <a href="https://www.pagostore.com/" target="_blank" rel="noopener" class="emp-link-card">
+              <strong>Pagostore (Free Fire)</strong>
+              <span>Recargar diamantes solo con el ID del jugador</span>
+            </a>
+            <a href="https://store.playstation.com/en-us/" target="_blank" rel="noopener" class="emp-link-card">
+              <strong>PlayStation Store USA</strong>
+              <span>Canjear códigos PSN y comprar ofertas para cuentas PS4 / PS5</span>
+            </a>
+            <a href="https://p2p.binance.com/es/trade/sell/USDT?fiat=VES&payment=PagoMovil" target="_blank" rel="noopener" class="emp-link-card">
+              <strong>Binance P2P (USDT/Bs)</strong>
+              <span>Verificar tasa del día o pasar bolívares a USDT</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="emp-section">
+          <h4>🧮 Calculadora Rápida en Mostrador (Tasa USDT en vivo)</h4>
+          <div class="emp-calc-row">
+            <label for="emp-calc-usd">Monto en $ (USDT):</label>
+            <input type="number" id="emp-calc-usd" step="0.01" min="0" placeholder="Ej: 12.50" />
+            <div class="emp-calc-result">
+              <span>Cobrar en Pago Móvil:</span>
+              <strong id="emp-calc-bs">Bs. 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="emp-section">
+          <h4>📋 Protocolo Rápido de Despacho (Paso a Paso)</h4>
+          <ol class="emp-steps-list">
+            <li><strong>Confirmar el pago primero:</strong> Verifica la referencia y monto en Banco de Venezuela (Pago Móvil) o el ingreso exacto en Binance Pay antes de emitir códigos.</li>
+            <li><strong>Gift Cards (PSN / Steam / Roblox / Xbox):</strong> Abre <strong>Bitrefill (USA)</strong>, elige la tarjeta, paga con <strong>Binance Pay (USDT)</strong> y copia el código original.</li>
+            <li><strong>Recargas por ID (Free Fire / COD Mobile):</strong> Pide <strong>solo el ID del jugador</strong> (nunca su contraseña). Carga en Pagostore o Razer Gold.</li>
+            <li><strong>Juegos Digitales PS4 / PS5:</strong> Usa correo Gmail de Hernanbot con saldo PSN USA de Eneba/Bitrefill. Entrega correo + clave + indicaciones de Primaria/Secundaria.</li>
+          </ol>
+        </div>
+
+        <div class="emp-section">
+          <h4>💬 Plantillas de Entrega (1 toque para copiar)</h4>
+          <div class="emp-templates">
+            <button type="button" class="btn-secondary js-emp-copy-tpl" data-tpl="codigo">📋 Copiar entrega de Código / Gift Card</button>
+            <button type="button" class="btn-secondary js-emp-copy-tpl" data-tpl="recarga">📋 Copiar confirmación de Recarga por ID</button>
+            <button type="button" class="btn-secondary js-emp-copy-tpl" data-tpl="ps">📋 Copiar entrega Cuenta PS4/PS5</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
