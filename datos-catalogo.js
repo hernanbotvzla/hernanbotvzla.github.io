@@ -207,10 +207,10 @@ window.HERNANBOT_DATA = {
     },
     {
       id: "jg-gtav",
-      titulo: "Grand Theft Auto V: Premium & Online",
+      titulo: "Grand Theft Auto V: Premium & Online (PS4 / PS5)",
       imagen: "img/juegos/gtav.jpg",
       plataformas: ["PS5", "PS4", "Xbox", "PC"],
-      genero: "Acción • Mundo Abierto",
+      genero: "Acción • Edición Nueva Generación",
       destacado: "🔥 Clásico Infaltable",
       modalidades: [
         { tipo: "PS4 Primaria", precio: "$16" },
@@ -366,7 +366,7 @@ window.HERNANBOT_DATA = {
     {
       id: "cl-pes",
       titulo: "PES / eFootball Parche Actualizado (Ligas al Día)",
-      imagen: "img/clasicos/pes-futbol.jpg",
+      imagen: "img/clasicos/pes-futbol.png",
       consolas: ["PS3", "Xbox 360", "PS2", "PSP", "Wii"],
       genero: "Fútbol • Plantillas Actualizadas",
       fisico: true
@@ -389,10 +389,10 @@ window.HERNANBOT_DATA = {
     },
     {
       id: "cl-gtav-old",
-      titulo: "Grand Theft Auto V",
-      imagen: "img/juegos/gtav.jpg",
+      titulo: "Grand Theft Auto V (Edición Clásica PS3 / Xbox 360)",
+      imagen: "img/clasicos/gtav-ps3-360.jpg",
       consolas: ["Xbox 360", "PS3"],
-      genero: "Acción • Mundo Abierto",
+      genero: "Acción • Edición Clásica PS3 / 360",
       fisico: true
     },
     {
@@ -469,10 +469,50 @@ window.HERNANBOT_DATA = {
     },
     {
       id: "cl-mk9",
-      titulo: "Mortal Kombat: Komplete Edition / Shaolin Monks",
-      imagen: "img/clasicos/mk9.jpg",
-      consolas: ["Xbox 360", "PS3", "PS2", "PSP", "Switch"],
-      genero: "Peleas • Clásico Sangriento",
+      titulo: "Mortal Kombat (9): Komplete Edition",
+      imagen: "img/clasicos/mk9-komplete.jpg",
+      consolas: ["Xbox 360", "PS3"],
+      genero: "Peleas • Mortal Kombat 9",
+      fisico: true
+    },
+    {
+      id: "cl-mk-shaolin",
+      titulo: "Mortal Kombat: Shaolin Monks",
+      imagen: "img/clasicos/mk-shaolin-monks.jpg",
+      consolas: ["PS2"],
+      genero: "Acción Cooperativa • Aventura MK",
+      fisico: true
+    },
+    {
+      id: "cl-mk-armageddon",
+      titulo: "Mortal Kombat: Armageddon",
+      imagen: "img/clasicos/mk-armageddon.jpg",
+      consolas: ["PS2", "Wii"],
+      genero: "Peleas • Todos los Luchadores",
+      fisico: true
+    },
+    {
+      id: "cl-mk-deception",
+      titulo: "Mortal Kombat: Deception / Unchained",
+      imagen: "img/clasicos/mk-deception.jpg",
+      consolas: ["PS2", "PSP"],
+      genero: "Peleas • Modo Konquest",
+      fisico: true
+    },
+    {
+      id: "cl-mk-deadly",
+      titulo: "Mortal Kombat: Deadly Alliance",
+      imagen: "img/clasicos/mk-deadly-alliance.png",
+      consolas: ["PS2"],
+      genero: "Peleas • Clásico PS2",
+      fisico: false
+    },
+    {
+      id: "cl-mk11-sw",
+      titulo: "Mortal Kombat 11 Ultimate",
+      imagen: "img/clasicos/mk11.jpg",
+      consolas: ["Switch"],
+      genero: "Peleas • Nintendo Switch",
       fisico: true
     },
     {
@@ -572,19 +612,51 @@ window.HERNANBOT_DATA = {
       fisico: true
     },
     {
-      id: "cl-crash",
-      titulo: "Crash Bandicoot (N. Sane Trilogy / Twinsanity / Mutant)",
+      id: "cl-crash-twinsanity",
+      titulo: "Crash Twinsanity",
+      imagen: "img/clasicos/crash-twinsanity.png",
+      consolas: ["PS2"],
+      genero: "Plataformas • Clásico PS2",
+      fisico: true
+    },
+    {
+      id: "cl-crash-mutant",
+      titulo: "Crash: Mind Over Mutant (Guerra al Coco-Maníaco)",
+      imagen: "img/clasicos/crash-mind-over-mutant.png",
+      consolas: ["PS2", "Xbox 360", "Wii", "PSP", "DS"],
+      genero: "Aventura • Plataformas",
+      fisico: true
+    },
+    {
+      id: "cl-crash-titans",
+      titulo: "Crash of the Titans (Lucha de Titanes)",
+      imagen: "img/clasicos/crash-of-the-titans.png",
+      consolas: ["PS2", "Xbox 360", "Wii", "PSP", "DS"],
+      genero: "Aventura • Cooperativo",
+      fisico: true
+    },
+    {
+      id: "cl-crash-nsane",
+      titulo: "Crash Bandicoot N. Sane Trilogy",
       imagen: "img/clasicos/crash-nsane.jpg",
-      consolas: ["Switch", "PS2", "Xbox 360", "Wii", "PSP", "DS"],
-      genero: "Plataformas • Aventura",
+      consolas: ["Switch"],
+      genero: "Plataformas • Trilogía Remasterizada",
+      fisico: true
+    },
+    {
+      id: "cl-ctr-nf",
+      titulo: "Crash Team Racing Nitro-Fueled",
+      imagen: "img/clasicos/ctr-nitro-fueled.jpg",
+      consolas: ["Switch"],
+      genero: "Carreras Arcade • Multijugador",
       fisico: true
     },
     {
       id: "cl-ctr",
-      titulo: "Crash Team Racing (Nitro-Fueled / Tag Team Racing)",
+      titulo: "Crash Tag Team Racing",
       imagen: "img/clasicos/ctr.png",
-      consolas: ["Switch", "PS2", "PSP"],
-      genero: "Carreras Arcade • Multijugador",
+      consolas: ["PS2", "PSP"],
+      genero: "Carreras Arcade • Clásico",
       fisico: true
     },
     {
