@@ -34,12 +34,16 @@ window.HERNANBOT_DATA = {
       tasaRespaldoUsdtBs: 1090.00
     },
 
-    // Tarifas base para juegos instalados directamente en tienda (editables)
-    tarifasTiendaClasicos: {
-      retroDigital: "$2",      // PS2, Wii, PSP, DS
-      hdDigital: "$3",         // Xbox 360, PS3, 3DS
-      switchDigital: "$5",     // Nintendo Switch en tienda
-      fisicoPrecio: "Consultar" // Stock de discos / cartuchos físicos en tienda
+    // Tarifas oficiales por consola (Digital en Tienda y Formato Físico)
+    tarifasPorConsola: {
+      "PS2": { digitalLabel: "Digital USB (PS2)", digitalPrecio: "$2", fisicoLabel: "Físico en CD (PS2)", fisicoPrecio: "$2.50" },
+      "PS3": { digitalLabel: "Digital (PS3 • 3x$12)", digitalPrecio: "$6", fisicoLabel: "Físico (PS3 • 2x$15)", fisicoPrecio: "$10" },
+      "Xbox 360": { digitalLabel: "Digital (360 • 3x$12)", digitalPrecio: "$6", fisicoLabel: "Físico (360 • 2x$15)", fisicoPrecio: "$10" },
+      "Wii": { digitalLabel: "Digital USB/SD (Wii)", digitalPrecio: "$3", fisicoLabel: "Físico en Disco (Wii)", fisicoPrecio: "$4" },
+      "DS": { digitalLabel: "Combo 10 Juegos (DS)", digitalPrecio: "$5", fisicoLabel: "Físico (DS)", fisicoPrecio: "Consultar" },
+      "3DS": { digitalLabel: "Digital en SD (3DS)", digitalPrecio: "$2", fisicoLabel: "Físico (3DS)", fisicoPrecio: "Consultar" },
+      "PSP": { digitalLabel: "Digital Memory (PSP)", digitalPrecio: "$2", fisicoLabel: "Físico UMD (PSP)", fisicoPrecio: "Consultar" },
+      "Switch": { digitalLabel: "Digital en Tienda (Switch)", digitalPrecio: "$5", fisicoLabel: "Físico (Switch)", fisicoPrecio: "Consultar" }
     },
 
     // PIN DE ACCESO PARA EL PANEL INTERNO DE EMPLEADOS (Editable)
@@ -193,16 +197,16 @@ window.HERNANBOT_DATA = {
   juegos: [
     {
       id: "jg-eafc",
-      titulo: "EA Sports FC 27",
+      titulo: "EA Sports FC 25 / FC 27",
       imagen: "img/juegos/eafc27.jpg",
       plataformas: ["PS5", "PS4", "Xbox", "Switch", "PC"],
-      genero: "Deportes • Temporada Actual",
+      genero: "Deportes • Solo traer consola PS4 para instalar",
       destacado: "🏆 Más Vendido",
       modalidades: [
+        { tipo: "PS4 Instalación Digital", precio: "$32" },
         { tipo: "PS5 Primaria", precio: "$36" },
-        { tipo: "PS4 Primaria", precio: "$32" },
-        { tipo: "Secundaria (PS4/PS5)", precio: "$19" },
-        { tipo: "PC / Xbox / Switch", precio: "$39" }
+        { tipo: "PC (Según peso)", precio: "$12" },
+        { tipo: "Xbox / Switch", precio: "Consultar" }
       ]
     },
     {
@@ -210,26 +214,26 @@ window.HERNANBOT_DATA = {
       titulo: "Grand Theft Auto V: Premium & Online (PS4 / PS5)",
       imagen: "img/juegos/gtav.jpg",
       plataformas: ["PS5", "PS4", "Xbox", "PC"],
-      genero: "Acción • Edición Nueva Generación",
+      genero: "Acción • Solo traer consola PS4 para instalar",
       destacado: "🔥 Clásico Infaltable",
       modalidades: [
-        { tipo: "PS4 Primaria", precio: "$16" },
-        { tipo: "PS5 Primaria", precio: "$20" },
-        { tipo: "Secundaria (PS4/PS5)", precio: "$11" },
-        { tipo: "PC / Xbox Código", precio: "$22" }
+        { tipo: "PS4 Instalación Digital", precio: "$30" },
+        { tipo: "PS5 Primaria", precio: "$30" },
+        { tipo: "PC (+80 GB)", precio: "$12" },
+        { tipo: "Xbox Digital", precio: "Consultar" }
       ]
     },
     {
       id: "jg-spiderman2",
-      titulo: "Marvel's Spider-Man 2",
+      titulo: "Marvel's Spider-Man 2 / Miles Morales",
       imagen: "img/juegos/spiderman2.jpg",
-      plataformas: ["PS5", "PC"],
+      plataformas: ["PS5", "PS4", "PC"],
       genero: "Acción • Superhéroes",
       destacado: "🕷️ Top Ventas",
       modalidades: [
+        { tipo: "PS4 Instalación (desde)", precio: "$25" },
         { tipo: "PS5 Primaria", precio: "$35" },
-        { tipo: "PS5 Secundaria", precio: "$20" },
-        { tipo: "PC Digital", precio: "$44" }
+        { tipo: "PC (+80 GB)", precio: "$12" }
       ]
     },
     {
@@ -240,35 +244,35 @@ window.HERNANBOT_DATA = {
       genero: "Acción • Aventura Épica",
       destacado: "⚔️ Imperdible",
       modalidades: [
-        { tipo: "PS4 Primaria", precio: "$25" },
+        { tipo: "PS4 Instalación (desde)", precio: "$25" },
         { tipo: "PS5 Primaria", precio: "$32" },
-        { tipo: "Secundaria (PS4/PS5)", precio: "$17" }
+        { tipo: "PC (+80 GB)", precio: "$12" }
       ]
     },
     {
       id: "jg-cod",
-      titulo: "Call of Duty: Black Ops 6 / Warzone",
+      titulo: "Call of Duty: Black Ops 6 / Warzone / MW",
       imagen: "img/juegos/bo6.jpg",
       plataformas: ["PS5", "PS4", "Xbox", "PC"],
-      genero: "Shooter • Multijugador & Zombies",
+      genero: "Shooter • Entre $35 y $50 según entrega",
       destacado: "🎖️ Online",
       modalidades: [
-        { tipo: "PS4 / PS5 Primaria", precio: "$32" },
-        { tipo: "PS4 / PS5 Secundaria", precio: "$19" },
-        { tipo: "PC / Xbox Digital", precio: "$32" }
+        { tipo: "PS4 Instalación (desde)", precio: "$35" },
+        { tipo: "PS4 / PS5 Edición Top", precio: "$50" },
+        { tipo: "PC (+80 GB)", precio: "$12" }
       ]
     },
     {
       id: "jg-mk1",
-      titulo: "Mortal Kombat 1",
+      titulo: "Mortal Kombat 11 / Mortal Kombat 1",
       imagen: "img/juegos/mk1.jpg",
-      plataformas: ["PS5", "Xbox", "Switch", "PC"],
+      plataformas: ["PS5", "PS4", "Xbox", "Switch", "PC"],
       genero: "Peleas • Multijugador",
-      destacado: "🐉 Súper Promo",
+      destacado: "🐉 Top Peleas",
       modalidades: [
-        { tipo: "PS5 Primaria", precio: "$20" },
-        { tipo: "PS5 Secundaria", precio: "$12" },
-        { tipo: "PC / Xbox / Switch", precio: "$18" }
+        { tipo: "PS4 (MK11 Instalación)", precio: "$28" },
+        { tipo: "PS5 Primaria", precio: "$28" },
+        { tipo: "PC (30–80 GB)", precio: "$10" }
       ]
     },
     {
@@ -786,74 +790,119 @@ window.HERNANBOT_DATA = {
   // ==========================================================================
   serviciosLiberacion: [
     {
-      consola: "Nintendo Switch (V1, V2, Lite y OLED)",
-      badge: "🔓 Magia / Atmósfera",
-      icono: "🍄",
-      programas: "Instalación de Chip Picofly / Magia, sistema Atmosphere actualizado, EmuNAND segura (protege tu consola original), Tinfoil / DBI y carga de juegos en MicroSD.",
-      mensajeWa: "Hola Hernanbot! Quiero consultar precio para liberar / instalar magia y juegos en mi Nintendo Switch."
-    },
-    {
-      consola: "PlayStation 3 (Fat, Slim y Super Slim)",
-      badge: "⚡ HEN / CFW + Tiendas",
-      icono: "🎮",
-      programas: "Liberación HFW + HEN o CFW, instalación de Tiendas Directas (descarga juegos gratis desde la consola), multiMAN, webMAN (control de ventilador anti-recalentamiento) y emuladores.",
-      mensajeWa: "Hola Hernanbot! Quiero liberar mi PS3 e instalarle HEN, tiendas y juegos."
-    },
-    {
-      consola: "Xbox 360 (Slim, E y Fat)",
-      badge: "🟢 RGH + Aurora",
-      icono: "❎",
-      programas: "Programación RGH, instalación y configuración de interfaz Aurora / Freestyle en español con carátulas, DashLaunch, emuladores retro y llenado de disco duro o USB.",
-      mensajeWa: "Hola Hernanbot! Quiero consultar liberación RGH / instalación de Aurora y juegos para mi Xbox 360."
-    },
-    {
-      consola: "PlayStation 2 (Slim y Fat — Sin usar el láser)",
-      badge: "💾 FreeMcBoot + OPL",
+      consola: "PlayStation 2 — Configuración por Pendrive",
+      badge: "💾 $10 • Incluye 2 Juegos",
       icono: "💿",
-      programas: "Programación de Memory Card con FreeMcBoot, Open PS2 Loader (OPL actualizado) y emuladores (SNES/SEGA/PS1) para jugar todo por Pendrive o Disco Duro aunque el lector esté dañado.",
-      mensajeWa: "Hola Hernanbot! Quiero configurar mi PS2 con FreeMcBoot / OPL y cargarle juegos por pendrive."
+      precio: "$10",
+      incluye: "Configuración de Memory Card (FreeMcBoot/OPL) + instalación de 2 juegos en pendrive.",
+      requisitos: "Traer consola, pendrive de 16GB mínimo y Memory Card (si no tienes Memory Card, la incluimos por $12 adicional).",
+      extras: "Juegos extra: $2 por USB | $2.50 por CD.",
+      mensajeWa: "Hola Hernanbot! Quiero agendar la configuración por Pendrive de mi PS2 ($10)."
     },
     {
-      consola: "Nintendo Wii (Todos los modelos)",
-      badge: "🎯 Homebrew + USB Loader",
+      consola: "PlayStation 3 — Liberación HEN",
+      badge: "⚡ $10 • Incluye 2 Juegos",
+      icono: "🎮",
+      precio: "$10",
+      incluye: "Instalación del sistema HEN + 2 juegos a escoger instalados en la consola.",
+      requisitos: "Traer SOLO la consola (a excepción de modelos con entrada de poder de 8V, ya que no poseemos ese regulador).",
+      extras: "Digitales: $6 c/u o 3 por $12 | Físicos: $10 c/u o 2 por $15.",
+      mensajeWa: "Hola Hernanbot! Quiero liberar mi PS3 con HEN e instalarle juegos ($10)."
+    },
+    {
+      consola: "Xbox 360 — Instalación Chip RGH",
+      badge: "🟢 $55 • Incluye 5 Juegos",
+      icono: "❎",
+      precio: "$55",
+      incluye: "Instalación física de Chip RGH + sistema Aurora + 5 juegos de su preferencia en el disco duro.",
+      requisitos: "Tiempo de entrega: 3 días hábiles para la instalación y carga completa.",
+      extras: "Digitales: $6 c/u o 3 por $12 | Físicos: $10 c/u o 2 por $15.",
+      mensajeWa: "Hola Hernanbot! Quiero consultar la instalación de Chip RGH en mi Xbox 360 ($55)."
+    },
+    {
+      consola: "Nintendo Wii — Instalación por USB o SD",
+      badge: "🎯 $15 • Incluye 3 Juegos",
       icono: "🕹️",
-      programas: "Liberación completa con Homebrew Channel, cIOS actualizados, USB Loader GX (juegos de Wii por USB/SD), Nintendont (juegos de GameCube) y consolas virtuales.",
-      mensajeWa: "Hola Hernanbot! Quiero liberar mi Nintendo Wii con USB Loader y cargarle juegos."
+      precio: "$15",
+      incluye: "Liberación completa + 3 juegos instalados en pendrive o tarjeta SD.",
+      requisitos: "Traer la consola, fuente de poder y pendrive o SD de al menos 16GB.",
+      extras: "Juegos extra: $3 digitales | $4 en disco.",
+      mensajeWa: "Hola Hernanbot! Quiero liberar mi Nintendo Wii por USB/SD ($15)."
     },
     {
-      consola: "Nintendo 3DS / 2DS y Nintendo DS / DSi",
-      badge: "📱 Luma3DS • FBI • R4",
+      consola: "Nintendo DS — Liberación por SD",
+      badge: "👾 $10 • Incluye 10 Juegos",
+      icono: "📱",
+      precio: "$10",
+      incluye: "Liberación por tarjeta SD + 10 juegos instalados listos para jugar.",
+      requisitos: "Traer consola cargada y tarjeta SD.",
+      extras: "Combo extra: 10 juegos por $5.",
+      mensajeWa: "Hola Hernanbot! Quiero liberar mi Nintendo DS con 10 juegos ($10)."
+    },
+    {
+      consola: "Nintendo 3DS — Liberación por SD",
+      badge: "✨ $10 • Incluye 2 Juegos",
       icono: "👾",
-      programas: "Programación Luma3DS permanente, FBI, hShop (tienda directa en 3DS), TWiLight Menu++ (juegos de DS sin cartucho) o configuración de tarjetas R4 con cientos de juegos incluidos.",
-      mensajeWa: "Hola Hernanbot! Quiero liberar / configurar e instalar juegos en mi Nintendo 3DS / 2DS / DS."
+      precio: "$10",
+      incluye: "Liberación Luma3DS + 2 juegos instalados en la consola.",
+      requisitos: "Traer consola cargada y tarjeta SD.",
+      extras: "Juegos digitales adicionales: $2 c/u.",
+      mensajeWa: "Hola Hernanbot! Quiero liberar mi Nintendo 3DS ($10)."
     },
     {
-      consola: "PSP (1000, 2000, 3000 y PSP Go)",
-      badge: "🚀 ARK-4 / PRO-C Infinity",
+      consola: "PSP — Liberación por Memory Stick",
+      badge: "🚀 $10 • Incluye 5 Juegos",
       icono: "🔋",
-      programas: "Liberación permanente (no se borra al apagar), configuración de adaptador MicroSD Pro Duo, carga de juegos ISO/CSO de PSP, clásicos de PS1 y emuladores de Game Boy Advance.",
-      mensajeWa: "Hola Hernanbot! Quiero liberar mi PSP y cargarle juegos en la memoria."
+      precio: "$10",
+      incluye: "Liberación permanente + 5 juegos instalados en tu Memory Stick.",
+      requisitos: "Traer consola cargada y Memory Stick extensible (si no tienes Memory, tenemos en $18; combo completo liberación + Memory en $25).",
+      extras: "Combo todo incluido (Liberación + Memory + 5 juegos): $25.",
+      mensajeWa: "Hola Hernanbot! Quiero liberar mi PSP ($10 o combo $25 con Memory)."
+    },
+    {
+      consola: "Nintendo Switch — Magia / Atmósfera",
+      badge: "🍄 Consultar Tarifa",
+      icono: "🔥",
+      precio: "Consultar",
+      incluye: "Instalación de magia/Atmosphere, EmuNAND segura y carga de juegos en MicroSD.",
+      requisitos: "Traer consola y MicroSD de buena capacidad (mínimo 64GB/128GB recomendados).",
+      extras: "Juegos digitales en tienda: $5.",
+      mensajeWa: "Hola Hernanbot! Quiero consultar precio de liberación/magia para mi Nintendo Switch."
     }
   ],
 
   serviciosSoporte: [
     {
       icono: "🧹",
-      titulo: "Mantenimiento Profundo de Consolas",
-      detalle: "PS2, PS3, PS4, PS5, Xbox 360/One/Series y Nintendo Switch. Limpieza interna completa y pasta térmica de alto rendimiento (adiós al sobrecalentamiento y ruido de turbina).",
-      mensajeWa: "Hola Hernanbot! Quiero cotizar un mantenimiento profundo para mi consola."
+      titulo: "Limpieza Interna y Cambio de Pasta Térmica — $30 (Cualquier Equipo)",
+      badge: "❄️ $30 Tarifa Única",
+      precio: "$30",
+      detalle: "Mantenimiento profundo físico para CUALQUIER consola (PS2, PS3, PS4, PS5, Xbox 360/One/Series, Switch) o PC/Laptop. Limpieza completa de polvo y cambio de pasta térmica para evitar recalentamiento.",
+      mensajeWa: "Hola Hernanbot! Quiero agendar limpieza y cambio de pasta térmica ($30)."
     },
     {
       icono: "💻",
-      titulo: "Optimización, Armado y Reparación de PC / Laptops",
-      detalle: "Instalación de SSD NVMe, ampliación de memoria RAM, formateo con Windows y programas, armado de PCs Gamer/Oficina y revisión de fallas de encendido o temperatura.",
-      mensajeWa: "Hola Hernanbot! Quiero cotizar revisión / mejora para mi PC o Laptop."
+      titulo: "PC: Mantenimiento Preventivo/Correctivo (Software) — $16",
+      badge: "🖥️ $16 Sistema Completo",
+      precio: "$16",
+      detalle: "Instalación limpia de Windows con sus programas básicos incluidos (navegador web, reproductor multimedia y paquete Microsoft Word/Office listo para usar).",
+      mensajeWa: "Hola Hernanbot! Quiero el mantenimiento de PC / instalación de Windows y Office ($16)."
+    },
+    {
+      icono: "🕹️",
+      titulo: "Instalación de Juegos para PC (Según Peso)",
+      badge: "⚡ Desde $4",
+      precio: "Desde $4",
+      detalle: "• De 1 MB a 15 GB: $4  |  • De 15 GB a 30 GB: $6  |  • De 30 GB a 80 GB: $10  |  • De 80 GB en adelante: $12.",
+      mensajeWa: "Hola Hernanbot! Quiero cotizar instalación de juegos de PC según el peso."
     },
     {
       icono: "🎮",
-      titulo: "Reparación de Controles (Drift, Gomitas y Botones)",
-      detalle: "Cambio de joysticks analógicos/magnéticos, membranas y puertos de carga para controles de PS3, PS4, PS5, Xbox 360/Series y Joy-Con de Switch.",
-      mensajeWa: "Hola Hernanbot! Quiero reparar un control que presenta falla o drift."
+      titulo: "Reparación de Controles — $8 a $10",
+      badge: "🔧 $8 Sencillo • $10 Palanca",
+      precio: "$8 – $10",
+      detalle: "• Mantenimiento sencillo (limpieza interna, gomitas y botones): $8  |  • Cambio de palanca / joystick analógico (drift): $10.",
+      mensajeWa: "Hola Hernanbot! Quiero reparar un control ($8 mantenimiento / $10 cambio de palanca)."
     }
   ]
 };

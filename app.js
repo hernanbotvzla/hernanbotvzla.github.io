@@ -113,41 +113,28 @@
   }
 
   function buildClassicModalidades(item, targetConsole) {
-    const tarifas = data.tienda.tarifasTiendaClasicos;
+    const mapa = data.tienda.tarifasPorConsola || {};
     const cons = targetConsole ? [targetConsole] : item.consolas;
 
     const opciones = [];
-    const retroSet = ["PS2", "Wii", "PSP", "DS"];
-    const hdSet = ["Xbox 360", "PS3", "3DS"];
+    cons.forEach((c) => {
+      const cfg = mapa[c];
+      if (cfg) {
+        opciones.push({
+          tipo: cfg.digitalLabel,
+          precio: cfg.digitalPrecio
+        });
+        if (item.fisico && cfg.fisicoPrecio) {
+          opciones.push({
+            tipo: cfg.fisicoLabel,
+            precio: cfg.fisicoPrecio
+          });
+        }
+      }
+    });
 
-    const retroMatches = cons.filter((c) => retroSet.includes(c));
-    const hdMatches = cons.filter((c) => hdSet.includes(c));
-    const hasSwitch = cons.includes("Switch");
-
-    if (retroMatches.length > 0) {
-      opciones.push({
-        tipo: `Digital en Tienda (${retroMatches.join(" / ")})`,
-        precio: tarifas.retroDigital
-      });
-    }
-    if (hdMatches.length > 0) {
-      opciones.push({
-        tipo: `Digital en Tienda (${hdMatches.join(" / ")})`,
-        precio: tarifas.hdDigital
-      });
-    }
-    if (hasSwitch) {
-      opciones.push({
-        tipo: "Digital en Tienda (Switch)",
-        precio: tarifas.switchDigital
-      });
-    }
-    if (item.fisico) {
-      const targetLabel = targetConsole ? ` (${targetConsole})` : "";
-      opciones.push({
-        tipo: `Formato Físico${targetLabel}`,
-        precio: tarifas.fisicoPrecio
-      });
+    if (opciones.length === 0) {
+      opciones.push({ tipo: "Digital en Tienda", precio: "Consultar" });
     }
 
     return opciones;
@@ -660,11 +647,13 @@
                 <span class="card-icon">${lib.icono}</span>
               </div>
               <h3>${lib.consola}</h3>
-              <p class="card-sub" style="margin-top: 6px;">${lib.programas}</p>
+              <p class="card-sub" style="margin-top: 6px;"><strong>✓ Incluye:</strong> ${lib.incluye}</p>
+              <p class="card-sub" style="margin-top: 5px; color: #ffd7b5;"><strong>📌 Requisito:</strong> ${lib.requisitos}</p>
+              ${lib.extras ? `<p class="card-sub" style="margin-top: 5px; color: #86efac;"><strong>➕ Adicionales:</strong> ${lib.extras}</p>` : ""}
             </div>
             <div class="liberacion-actions">
               <button type="button" class="btn-primary-inline" data-lib-idx="${idx}" style="width: 100%;">
-                🔓 Cotizar Liberación / Programas
+                🔓 Agendar / Consultar (${lib.precio})
               </button>
             </div>
           </article>
@@ -685,14 +674,17 @@
       .map(
         (srv, idx) => `
         <article class="service-item">
-          <div class="service-header">
-            <span class="service-icon">${srv.icono}</span>
-            <h3>${srv.titulo}</h3>
+          <div class="service-header" style="justify-content: space-between; width: 100%; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="service-icon">${srv.icono}</span>
+              <h3>${srv.titulo}</h3>
+            </div>
+            ${srv.badge ? `<span class="card-badge">${srv.badge}</span>` : ""}
           </div>
           <p>${srv.detalle}</p>
           <div>
             <button type="button" class="btn-secondary" data-srv-idx="${idx}">
-              💬 Cotizar por WhatsApp
+              💬 Solicitar por WhatsApp
             </button>
           </div>
         </article>
