@@ -888,11 +888,19 @@ window.HERNANBOT_DATA = {
   serviciosSoporte: [
     {
       icono: "🧹",
-      titulo: "Limpieza Interna y Cambio de Pasta Térmica — $30 (Cualquier Equipo)",
-      badge: "❄️ $30 Tarifa Única",
+      titulo: "Limpieza Interna y Cambio de Pasta Térmica — $30",
+      badge: "❄️ $30 • Consola Clásica / Laptop",
       precio: "$30",
-      detalle: "Mantenimiento profundo físico para CUALQUIER consola (PS2, PS3, PS4, PS5, Xbox 360/One/Series, Switch) o PC/Laptop. Limpieza completa de polvo y cambio de pasta térmica para evitar recalentamiento.",
-      mensajeWa: "Hola Hernanbot! Quiero agendar limpieza y cambio de pasta térmica ($30)."
+      detalle: "Aplica para: PlayStation 2, PlayStation 3, PlayStation 4, Xbox 360, Nintendo DS y Laptops / PC. Limpieza profunda de polvo y cambio de pasta térmica de alto rendimiento.",
+      mensajeWa: "Hola Hernanbot! Quiero agendar limpieza y cambio de pasta térmica ($30 — PS2/PS3/PS4/Xbox 360/DS/Laptop)."
+    },
+    {
+      icono: "❄️",
+      titulo: "Limpieza Interna y Pasta Térmica / Metal Líquido — $40",
+      badge: "⚡ $40 • Nueva Generación / Switch",
+      precio: "$40",
+      detalle: "Aplica para: PlayStation 5, Xbox One, Xbox Series X|S y Nintendo Switch. Mantenimiento especializado de enfriamiento para evitar recalentamiento y apagados.",
+      mensajeWa: "Hola Hernanbot! Quiero agendar limpieza y mantenimiento térmico ($40 — PS5/Xbox One/Series/Switch)."
     },
     {
       icono: "💻",
