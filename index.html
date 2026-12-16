@@ -130,9 +130,10 @@
       </div>
     </div>
 
-    <!-- PESTAÑAS DE NAVEGACIÓN PRINCIPAL (6 SECCIONES) -->
-    <nav class="main-tabs main-tabs-6" aria-label="Secciones de Hernanbot">
-      <button type="button" class="tab-btn active" data-tab="playstation">🎮 PlayStation</button>
+    <!-- PESTAÑAS DE NAVEGACIÓN PRINCIPAL (INICIO + 6 SECCIONES) -->
+    <nav class="main-tabs main-tabs-7" aria-label="Secciones de Hernanbot">
+      <button type="button" class="tab-btn active" data-tab="inicio">🏠 Inicio</button>
+      <button type="button" class="tab-btn" data-tab="playstation">🎮 PlayStation</button>
       <button type="button" class="tab-btn" data-tab="xbox">❎ Xbox</button>
       <button type="button" class="tab-btn" data-tab="nintendo">🍄 Nintendo</button>
       <button type="button" class="tab-btn" data-tab="recargas">🔥 Recargas</button>
@@ -140,8 +141,86 @@
       <button type="button" class="tab-btn" data-tab="sala">🕹️ Sala &amp; Local</button>
     </nav>
 
+    <!-- PANTALLA DE INICIO GENERAL (SELECTOR DE CONSOLAS + RECARGAS + SALA) -->
+    <section id="tab-inicio" class="tab-panel active">
+      <div class="home-prompt-box">
+        <h2>¿Para qué consola buscas juegos hoy?</h2>
+        <p>Elige tu consola para ver el catálogo completo con portadas y precios actualizados, o explora nuestras recargas y sala gamer.</p>
+      </div>
+
+      <!-- 3 TARJETAS GRANDES DE MARCA -->
+      <div class="brand-hub-grid">
+        <button type="button" class="brand-hub-card brand-hub-ps js-go-tab" data-target-tab="playstation">
+          <div class="hub-icon">🎮</div>
+          <div class="hub-body">
+            <span class="hub-badge">Sony</span>
+            <h3>PlayStation</h3>
+            <p>PS5 • PS4 • PS3 • PS2 • PSP</p>
+          </div>
+          <span class="hub-cta">Ver juegos →</span>
+        </button>
+
+        <button type="button" class="brand-hub-card brand-hub-xbox js-go-tab" data-target-tab="xbox">
+          <div class="hub-icon">❎</div>
+          <div class="hub-body">
+            <span class="hub-badge">Microsoft</span>
+            <h3>Xbox</h3>
+            <p>Xbox 360 • Xbox One / Series</p>
+          </div>
+          <span class="hub-cta">Ver juegos →</span>
+        </button>
+
+        <button type="button" class="brand-hub-card brand-hub-nintendo js-go-tab" data-target-tab="nintendo">
+          <div class="hub-icon">🍄</div>
+          <div class="hub-body">
+            <span class="hub-badge">Nintendo</span>
+            <h3>Nintendo</h3>
+            <p>Wii • DS • 3DS • Switch</p>
+          </div>
+          <span class="hub-cta">Ver juegos →</span>
+        </button>
+      </div>
+
+      <!-- ANUNCIOS DESTACADOS: RECARGAS + SALA DE VIDEOJUEGOS + LIBERACIÓN -->
+      <div class="home-promos-grid">
+        <article class="home-promo-card home-promo-recargas">
+          <div>
+            <span class="feature-badge">🔥 Recargas al Instante</span>
+            <h3>Recargas y Gift Cards</h3>
+            <p>Diamantes Free Fire (por ID), Pavos Fortnite, Robux, Tarjetas PSN USA, Steam, Valorant, COD Mobile y Xbox pagando con Pago Móvil o Binance USDT.</p>
+          </div>
+          <button type="button" class="btn-primary-inline js-go-tab" data-target-tab="recargas">
+            Ver Precios de Recargas →
+          </button>
+        </article>
+
+        <article class="home-promo-card home-promo-sala">
+          <div>
+            <span class="feature-badge">🕹️ Sala Gamer en Ejido</span>
+            <h3>Sala de Videojuegos y Torneos</h3>
+            <p>Ven a jugar por hora con tus panas, participa en torneos de EA Sports FC / Smash Bros. / Mortal Kombat o reserva tu Cumpleaños Gamer en el Local 27.</p>
+          </div>
+          <button type="button" class="btn-secondary js-go-tab" data-target-tab="sala">
+            Ver Sala y Ubicación →
+          </button>
+        </article>
+      </div>
+
+      <div class="store-install-banner" style="margin-top: 16px;">
+        <div class="store-install-text">
+          <strong>🔓 Liberación de Consolas, PC y Cambio de Pasta Térmica ($30)</strong>
+          <span>PS2, PS3 HEN, Xbox 360 RGH, Wii, DS, 3DS, PSP, Switch, mantenimiento de PC ($16) y reparación de controles ($8–$10).</span>
+        </div>
+        <div class="store-install-actions">
+          <button type="button" class="btn-primary-inline js-go-tab" data-target-tab="soporte">
+            Ver Liberación y Soporte →
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- SECCIÓN 1: PLAYSTATION (PS2, PS3, PS4, PS5, PSP) -->
-    <section id="tab-playstation" class="tab-panel active">
+    <section id="tab-playstation" class="tab-panel">
       <div class="section-head">
         <div>
           <h2>Catálogo PlayStation: PS5 • PS4 • PS3 • PS2 • PSP</h2>

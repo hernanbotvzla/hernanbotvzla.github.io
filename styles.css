@@ -428,6 +428,156 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   grid-template-columns: repeat(6, 1fr);
 }
 
+.main-tabs-7 {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* PANTALLA DE INICIO GENERAL */
+.home-prompt-box {
+  background: rgba(17, 22, 41, 0.94);
+  border: 3px solid var(--smw-gold);
+  border-radius: 10px;
+  padding: 18px 16px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: var(--pixel-shadow);
+}
+
+.home-prompt-box h2 {
+  font-size: 1.2rem;
+  color: #ffe058;
+  text-shadow: 2px 2px 0 #090d16;
+  margin-bottom: 6px;
+}
+
+.home-prompt-box p {
+  font-size: 0.85rem;
+  color: #e2e8f0;
+}
+
+.brand-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.brand-hub-card {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: 3px solid #415285;
+  border-radius: 10px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-main);
+  box-shadow: var(--pixel-shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.brand-hub-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--smw-gold);
+  background: var(--bg-card-hover);
+}
+
+.brand-hub-ps:hover {
+  border-color: #60a5fa;
+}
+
+.brand-hub-xbox:hover {
+  border-color: #4ade80;
+}
+
+.brand-hub-nintendo:hover {
+  border-color: #f87171;
+}
+
+.hub-icon {
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.hub-badge {
+  display: inline-block;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(248, 184, 0, 0.18);
+  border: 1px solid var(--smw-gold);
+  color: #ffe058;
+  margin-bottom: 6px;
+}
+
+.hub-body h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.hub-body p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hub-cta {
+  display: inline-block;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1f1100;
+  background: var(--accent-grad);
+  border: 2px solid #fff3b0;
+  padding: 7px 11px;
+  border-radius: 6px;
+  align-self: flex-start;
+  box-shadow: 2px 2px 0 #090d16;
+}
+
+.home-promos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.home-promo-card {
+  background: var(--bg-card);
+  border: 3px solid #3c4b7a;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--pixel-shadow-sm);
+}
+
+.home-promo-recargas {
+  border-color: var(--smw-gold-shadow);
+}
+
+.home-promo-sala {
+  border-color: #38b838;
+}
+
+.home-promo-card h3 {
+  font-size: 1.02rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.home-promo-card p {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
 .tab-btn {
   appearance: none;
   border: 2px solid #2b3659;
@@ -1685,8 +1835,14 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
 }
 
 @media (max-width: 720px) {
-  .main-tabs, .main-tabs-6 {
+  .main-tabs, .main-tabs-6, .main-tabs-7 {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .main-tabs-7 .tab-btn:first-child {
+    grid-column: 1 / -1;
+  }
+  .brand-hub-grid, .home-promos-grid {
+    grid-template-columns: 1fr;
   }
   .quick-links, .quick-links-4 {
     grid-template-columns: repeat(2, 1fr);
@@ -1697,7 +1853,7 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
 }
 
 @media (max-width: 460px) {
-  .main-tabs, .main-tabs-6 {
+  .main-tabs, .main-tabs-6, .main-tabs-7 {
     grid-template-columns: repeat(2, 1fr);
   }
   .brand-title {

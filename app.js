@@ -830,6 +830,17 @@
       });
     });
 
+    // Botones de navegación desde la pantalla de Inicio general
+    document.querySelectorAll(".js-go-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetTab = btn.getAttribute("data-target-tab");
+        if (targetTab) {
+          switchTab(targetTab);
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        }
+      });
+    });
+
     // Brand search inputs
     document.querySelectorAll(".brand-search-input").forEach((inp) => {
       inp.addEventListener("input", (e) => {
