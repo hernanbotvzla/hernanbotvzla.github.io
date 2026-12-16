@@ -196,6 +196,20 @@ window.HERNANBOT_DATA = {
   // ==========================================================================
   juegos: [
     {
+      id: "jg-gtavi",
+      titulo: "Grand Theft Auto VI (GTA 6)",
+      imagen: "img/juegos/gtavi.jpg",
+      plataformas: ["PS5", "Xbox"],
+      genero: "Acción • Exclusivo PS5 / Xbox Series (No PS4)",
+      destacado: "🔥 Estreno Mundial",
+      modalidades: [
+        { tipo: "PS5 Primaria", precio: "$56" },
+        { tipo: "PS5 Secundaria", precio: "$38" },
+        { tipo: "PS5 Cuenta Completa", precio: "$92" },
+        { tipo: "Xbox Series Digital", precio: "$89" }
+      ]
+    },
+    {
       id: "jg-eafc",
       titulo: "EA Sports FC 25 / FC 27",
       imagen: "img/juegos/eafc27.jpg",
