@@ -269,6 +269,11 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   line-height: 0;
 }
 
+.brand-lockup {
+  width: 100%;
+  max-width: 400px;
+}
+
 .brand-wordmark-svg,
 .brand-logo-img {
   display: block;
@@ -280,11 +285,16 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
 }
 
 .brand-katakana {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 2px;
   font-family: 'Noto Sans JP', 'Yu Gothic', 'Meiryo', sans-serif;
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-size: 1rem;
+  font-weight: 900;
   color: #ff6214;
-  letter-spacing: 0.42em;
+  letter-spacing: 0;
   margin-top: 6px;
   text-shadow: 2px 2px 0 #090d16;
 }
@@ -316,10 +326,14 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
 }
 
 .brand-subtitle {
-  font-size: 0.86rem;
-  color: #dbeafe;
-  margin-top: 5px;
-  font-weight: 600;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+  margin-top: 8px;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 #090d16;
+  line-height: 1.4;
 }
 
 @media (max-width: 640px) {
@@ -335,8 +349,7 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
     margin-top: 4px;
   }
   .brand-katakana {
-    font-size: 0.78rem;
-    letter-spacing: 0.3em;
+    font-size: 0.85rem;
   }
 }
 
