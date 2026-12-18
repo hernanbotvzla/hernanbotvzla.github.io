@@ -269,11 +269,13 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   line-height: 0;
 }
 
-.brand-wordmark-svg {
+.brand-wordmark-svg,
+.brand-logo-img {
   display: block;
   width: 100%;
-  max-width: 390px;
+  max-width: 400px;
   height: auto;
+  border-radius: 4px;
   filter: drop-shadow(3px 3px 0 #090d16);
 }
 
