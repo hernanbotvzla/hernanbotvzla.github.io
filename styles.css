@@ -1003,7 +1003,7 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
 
 .liberacion-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));
   gap: 14px;
 }
 
@@ -1012,16 +1012,54 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   border: 3px solid #3c4b7a;
   border-radius: 10px;
   padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 145px;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--pixel-shadow-sm);
+}
+
+.liberacion-main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
-  box-shadow: var(--pixel-shadow-sm);
+  gap: 10px;
+  min-width: 0;
+}
+
+.liberacion-media {
+  background: rgba(10, 14, 28, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+}
+
+.liberacion-media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
 }
 
 .liberacion-card:hover {
   border-color: var(--smw-gold);
   background: var(--bg-card-hover);
+}
+
+@media (max-width: 640px) {
+  .liberacion-grid {
+    grid-template-columns: 1fr;
+  }
+  .liberacion-card {
+    grid-template-columns: 1fr;
+  }
+  .liberacion-media {
+    height: 140px;
+  }
 }
 
 .tab-panel {

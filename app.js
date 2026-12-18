@@ -641,7 +641,7 @@
         .map(
           (lib, idx) => `
           <article class="liberacion-card">
-            <div>
+            <div class="liberacion-main">
               <div class="card-top-meta">
                 <span class="card-badge">${lib.badge}</span>
                 <span class="card-icon">${lib.icono}</span>
@@ -650,12 +650,19 @@
               <p class="card-sub" style="margin-top: 6px;"><strong>✓ Incluye:</strong> ${lib.incluye}</p>
               <p class="card-sub" style="margin-top: 5px; color: #ffd7b5;"><strong>📌 Requisito:</strong> ${lib.requisitos}</p>
               ${lib.extras ? `<p class="card-sub" style="margin-top: 5px; color: #86efac;"><strong>➕ Adicionales:</strong> ${lib.extras}</p>` : ""}
+              <div class="liberacion-actions">
+                <button type="button" class="btn-primary-inline" data-lib-idx="${idx}" style="width: 100%;">
+                  🔓 Agendar / Consultar (${lib.precio})
+                </button>
+              </div>
             </div>
-            <div class="liberacion-actions">
-              <button type="button" class="btn-primary-inline" data-lib-idx="${idx}" style="width: 100%;">
-                🔓 Agendar / Consultar (${lib.precio})
-              </button>
-            </div>
+            ${
+              lib.imagen
+                ? `<div class="liberacion-media">
+                     <img src="${lib.imagen}" alt="${lib.consola}" loading="lazy" />
+                   </div>`
+                : ""
+            }
           </article>
         `
         )
