@@ -68,11 +68,14 @@ window.HERNANBOT_DATA = {
       badge: "🔥 Top Ventas",
       descripcion: "Recarga rápida y segura solo con tu ID de jugador, sin pedir tu clave.",
       opciones: [
-        { etiqueta: "100 + 10 Diamantes", precio: "$1.90" },
-        { etiqueta: "310 + 31 Diamantes", precio: "$4.60" },
-        { etiqueta: "520 + 52 Diamantes", precio: "$7.50" },
-        { etiqueta: "1060 + 106 Diamantes", precio: "$14.20" },
-        { etiqueta: "Pase Booyah", precio: "$4.50" }
+        { etiqueta: "Tarjeta Básica", precio: "$0.85" },
+        { etiqueta: "110 Diamantes", precio: "$1.20" },
+        { etiqueta: "341 Diamantes", precio: "$3.20" },
+        { etiqueta: "572 Diamantes", precio: "$5.10" },
+        { etiqueta: "1.166 Diamantes", precio: "$9.50" },
+        { etiqueta: "Pase Booyah", precio: "$2.80" },
+        { etiqueta: "Tarjeta Semanal", precio: "$2.20" },
+        { etiqueta: "Tarjeta Mensual", precio: "$10.50" }
       ]
     },
     {
@@ -91,15 +94,118 @@ window.HERNANBOT_DATA = {
     },
     {
       id: "rec-roblox",
-      titulo: "Roblox — Robux y Gift Cards",
+      titulo: "Roblox — Robux y Códigos Globales",
       imagen: "img/recargas/roblox.jpg",
-      categoria: "Móvil • PC • Consola",
+      categoria: "Móvil • PC • Consola (Cuenta USD)",
       badge: "🎮 Popular",
-      descripcion: "Tarjetas digitales y recargas de Robux 100% legales y garantizadas.",
+      descripcion: "Códigos canjeables de Robux 100% legales y garantizados.",
       opciones: [
-        { etiqueta: "400 Robux", precio: "$7.20" },
-        { etiqueta: "800–1.000 Robux (Tarjeta $10)", precio: "$13.20" },
-        { etiqueta: "2.000+ Robux (Tarjeta $25)", precio: "$29.90" }
+        { etiqueta: "50 Robux (Global)", precio: "$0.90" },
+        { etiqueta: "100 Robux (Global)", precio: "$1.60" },
+        { etiqueta: "300 Robux (Global)", precio: "$4.50" },
+        { etiqueta: "500 Robux (Global)", precio: "$6.90" },
+        { etiqueta: "1.000 Robux", precio: "$12.90" },
+        { etiqueta: "2.000 Robux (Global)", precio: "$25.90" }
+      ]
+    },
+    {
+      id: "rec-tiktok",
+      titulo: "TikTok — Monedas (Códigos)",
+      imagen: "img/recargas/tiktok.jpg",
+      categoria: "Móvil • Códigos Digitales",
+      badge: "🎵 Tendencia",
+      descripcion: "Recarga monedas de TikTok al instante para regalos y transmisiones en vivo.",
+      opciones: [
+        { etiqueta: "80 Monedas TikTok", precio: "$1.60" },
+        { etiqueta: "210 Monedas TikTok", precio: "$3.90" },
+        { etiqueta: "400 Monedas TikTok", precio: "$7.50" },
+        { etiqueta: "800 Monedas TikTok", precio: "$14.80" },
+        { etiqueta: "2.040 Monedas TikTok", precio: "$35.90" }
+      ]
+    },
+    {
+      id: "rec-mobilelegends",
+      titulo: "Mobile Legends — Diamantes",
+      imagen: "img/recargas/mobilelegends.jpg",
+      categoria: "Móvil • Entrega por ID + Zona",
+      badge: "⚔️ MOBA Top",
+      descripcion: "Diamantes y pases semanales/mensuales para Mobile Legends: Bang Bang.",
+      opciones: [
+        { etiqueta: "86 Diamantes (78 + 8 Bonus)", precio: "$1.85" },
+        { etiqueta: "Weekly Diamond / Elite Pack", precio: "$2.30" },
+        { etiqueta: "172 Diamantes (156 + 16 Bonus)", precio: "$3.60" },
+        { etiqueta: "257 Diamantes (234 + 23 Bonus)", precio: "$5.20" },
+        { etiqueta: "706 Diamantes (625 + 81 Bonus)", precio: "$13.50" }
+      ]
+    },
+    {
+      id: "rec-bloodstrike",
+      titulo: "Blood Strike — Golds",
+      imagen: "img/recargas/bloodstrike.jpg",
+      categoria: "Móvil • Entrega directa por ID",
+      badge: "🔫 Acción FPS",
+      descripcion: "Recarga Golds para pases, armas y skins en Blood Strike solo con tu ID.",
+      opciones: [
+        { etiqueta: "105 Golds", precio: "$1.10" },
+        { etiqueta: "320 Golds", precio: "$3.10" },
+        { etiqueta: "540 Golds", precio: "$4.90" },
+        { etiqueta: "1.100 Golds", precio: "$9.60" },
+        { etiqueta: "2.260 Golds", precio: "$19.20" }
+      ]
+    },
+    {
+      id: "rec-pubg",
+      titulo: "PUBG Mobile — UC",
+      imagen: "img/recargas/pubg.jpg",
+      categoria: "Móvil • Entrega directa por ID",
+      badge: "🪖 Battle Royale",
+      descripcion: "Unknown Cash (UC) oficiales para Royale Pass, cajas y skins.",
+      opciones: [
+        { etiqueta: "60 UC", precio: "$1.40" },
+        { etiqueta: "325 UC (300 + 25)", precio: "$6.40" },
+        { etiqueta: "660 UC (600 + 60)", precio: "$12.50" },
+        { etiqueta: "1.800 UC (1500 + 300)", precio: "$29.90" }
+      ]
+    },
+    {
+      id: "rec-minecraft",
+      titulo: "Minecraft — Minecoins & Juego PC",
+      imagen: "img/recargas/minecraft.jpg",
+      categoria: "PC • Bedrock • Marketplace Global",
+      badge: "⛏️ Código Original",
+      descripcion: "Minecoins globales para Bedrock Edition y licencia oficial Java + Bedrock PC.",
+      opciones: [
+        { etiqueta: "1.720 Minecoins (Global)", precio: "$9.90" },
+        { etiqueta: "3.500 Minecoins (Global)", precio: "$19.50" },
+        { etiqueta: "Minecraft Java + Bedrock (PC)", precio: "$33.50" }
+      ]
+    },
+    {
+      id: "rec-supersus",
+      titulo: "Super Sus — Golden Star",
+      imagen: "img/recargas/supersus.jpg",
+      categoria: "Móvil • Entrega por ID",
+      badge: "🛸 Social",
+      descripcion: "Golden Stars y Super Pass para Super Sus al instante.",
+      opciones: [
+        { etiqueta: "100 Golden Star", precio: "$1.00" },
+        { etiqueta: "310 Golden Star", precio: "$2.80" },
+        { etiqueta: "520 Golden Star", precio: "$4.50" },
+        { etiqueta: "SUPER PASS", precio: "$5.50" }
+      ]
+    },
+    {
+      id: "rec-arenabreakout",
+      titulo: "Arena Breakout — Bonds & Pases",
+      imagen: "img/recargas/arenabreakout.jpg",
+      categoria: "Móvil • Entrega por ID",
+      badge: "🎯 Táctico",
+      descripcion: "Bonds y pases de batalla premium para Arena Breakout.",
+      opciones: [
+        { etiqueta: "60 + 6 Bonds", precio: "$1.25" },
+        { etiqueta: "310 + 25 Bonds", precio: "$5.80" },
+        { etiqueta: "Monthly Premium Battle Pass", precio: "$5.20" },
+        { etiqueta: "630 + 45 Bonds", precio: "$11.40" }
       ]
     },
     {
