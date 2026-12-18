@@ -1076,6 +1076,39 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   border-color: #fff3b0 !important;
 }
 
+.recarga-id-box {
+  background: rgba(17, 22, 41, 0.94);
+  border: 2px solid #f59e0b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: var(--pixel-shadow-sm);
+}
+
+.recarga-id-box label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.recarga-id-box input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid #3c4b7a;
+  background: #0d1222;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.recarga-id-box input:focus {
+  outline: none;
+  border-color: var(--smw-gold);
+}
+
 .liberacion-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(410px, 1fr));

@@ -1043,7 +1043,21 @@
       });
     });
 
+    const recargaIdInput = document.getElementById("recarga-player-id");
+    const checkoutIdInput = document.getElementById("checkout-player-id");
+    if (recargaIdInput && checkoutIdInput) {
+      recargaIdInput.addEventListener("input", () => {
+        checkoutIdInput.value = recargaIdInput.value;
+      });
+      checkoutIdInput.addEventListener("input", () => {
+        recargaIdInput.value = checkoutIdInput.value;
+      });
+    }
+
     document.getElementById("btn-open-cart").addEventListener("click", () => {
+      if (recargaIdInput && checkoutIdInput && recargaIdInput.value.trim()) {
+        checkoutIdInput.value = recargaIdInput.value.trim();
+      }
       updatePaymentBoxVisibility();
       document.getElementById("cart-modal").classList.remove("hidden");
     });
@@ -1060,6 +1074,7 @@
     document.getElementById("btn-send-wa").addEventListener("click", () => {
       if (cart.length === 0) return;
       const metodo = document.getElementById("payment-method").value;
+      const playerId = (checkoutIdInput ? checkoutIdInput.value : "").trim() || (recargaIdInput ? recargaIdInput.value : "").trim();
       const nota = document.getElementById("customer-name").value.trim();
       const { usdTotal, bsTotal, hasConsultar } = computeCartTotals();
 
@@ -1080,6 +1095,9 @@
         }
       }
       lines.push(`💳 *Método de pago:* ${metodo}`);
+      if (playerId) {
+        lines.push(`🎮 *ID de Jugador (Recarga):* ${playerId}`);
+      }
       if (nota) {
         lines.push(`👤 *Datos / Consola / Ref:* ${nota}`);
       }
