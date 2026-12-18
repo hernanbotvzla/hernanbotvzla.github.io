@@ -66,13 +66,13 @@
     <!-- HEADER / LINK-IN-BIO HERO -->
     <header class="hero-card">
       <div class="hero-top">
-        <div class="brand-avatar" aria-label="Logo Hernanbot">
+        <div class="brand-avatar" aria-label="Ícono encendido Hernanbot">
           <svg viewBox="0 0 100 100" class="power-svg" role="img" aria-label="Ícono encendido Hernanbot">
             <defs>
               <linearGradient id="powerGrad" gradientUnits="userSpaceOnUse" x1="50" y1="14" x2="50" y2="86">
-                <stop offset="0%" stop-color="#ff9900" />
+                <stop offset="0%" stop-color="#ff8a00" />
                 <stop offset="55%" stop-color="#ff4d00" />
-                <stop offset="100%" stop-color="#e60026" />
+                <stop offset="100%" stop-color="#e61900" />
               </linearGradient>
             </defs>
             <path d="M50 14 L50 48" stroke="url(#powerGrad)" stroke-width="12" stroke-linecap="round" fill="none" />
@@ -87,8 +87,51 @@
               <span id="store-status-text">Horario de atención 10:30am a 7:00 pm</span>
             </span>
           </div>
-          <h1 class="brand-title">HERNANBOT</h1>
+
+          <h1 class="brand-title-wrap" aria-label="HERNANBOT">
+            <span class="sr-only">HERNANBOT</span>
+            <svg class="brand-wordmark-svg" viewBox="0 0 560 76" role="img" aria-hidden="true">
+              <!-- Marco rectangular estilo póster -->
+              <rect x="3" y="3" width="554" height="70" rx="2" fill="#0b0c10" stroke="#ffffff" stroke-width="4" />
+              <g fill="#ffffff">
+                <!-- H -->
+                <path d="M18 16 H30 V33 H44 V16 H56 V60 H44 V43 H30 V60 H18 Z" />
+                <!-- E (3 barras horizontales estilo HERNANBOT) -->
+                <rect x="68" y="16" width="38" height="10" rx="2" />
+                <rect x="68" y="33" width="34" height="10" rx="2" />
+                <rect x="68" y="50" width="38" height="10" rx="2" />
+                <!-- R -->
+                <path d="M118 16 H148 C158 16 163 22 163 30 C163 37 159 42 151 44 L164 60 H150 L139 45 H130 V60 H118 Z M130 25 V36 H146 C150 36 151 34 151 30.5 C151 27 150 25 146 25 Z" />
+                <!-- N -->
+                <path d="M174 16 H186 L206 43 V16 H218 V60 H206 L186 33 V60 H174 Z" />
+                <!-- A -->
+                <path d="M244 16 H260 L278 60 H265 L261 50 H243 L239 60 H226 Z M246 41 H258 L252 26 Z" />
+                <!-- N -->
+                <path d="M286 16 H298 L318 43 V16 H330 V60 H318 L298 33 V60 H286 Z" />
+                <!-- B -->
+                <path d="M342 16 H374 C383 16 388 21 388 28 C388 33 385 36 380 37.5 C386 39 390 43 390 49 C390 56 384 60 375 60 H342 Z M354 25 V34 H372 C375 34 377 32 377 29.5 C377 27 375 25 372 25 Z M354 42 V51 H373 C376 51 378 49 378 46.5 C378 44 376 42 373 42 Z" />
+                <!-- O como ícono de Power (⏻) -->
+                <path d="M425 13 V36" stroke="#ff5a00" stroke-width="9" stroke-linecap="round" fill="none" />
+                <path d="M411 22 A21 21 0 1 0 439 22" stroke="#ffffff" stroke-width="9" stroke-linecap="round" fill="none" />
+                <!-- T -->
+                <path d="M460 16 H504 V26 H488 V60 H476 V26 H460 Z" />
+                <!-- Punto/acento pixel naranja -->
+                <rect x="516" y="16" width="12" height="12" rx="2" fill="#ff5a00" />
+                <rect x="516" y="33" width="12" height="27" rx="2" fill="#ff5a00" />
+              </g>
+            </svg>
+          </h1>
+          <div class="brand-katakana" lang="ja" aria-label="Hernanbot en katakana">ヘ ル ナ ン ボ ッ ト</div>
           <p class="brand-subtitle">Juegos Digitales y Físicos • Liberación • Recargas • PC</p>
+        </div>
+
+        <!-- ESTRELLITAS MARIO DEL PÓSTER (4 BLANCAS + 1 NARANJA) -->
+        <div class="poster-stars-strip" aria-hidden="true">
+          <svg class="mario-star" viewBox="0 0 32 32"><path d="M16 2 L20 11 L30 12 L22.5 18.5 L24.5 29 L16 23.5 L7.5 29 L9.5 18.5 L2 12 L12 11 Z" fill="#ffffff" stroke="#0b0c10" stroke-width="1.5"/><rect x="13" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/><rect x="17" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/></svg>
+          <svg class="mario-star" viewBox="0 0 32 32"><path d="M16 2 L20 11 L30 12 L22.5 18.5 L24.5 29 L16 23.5 L7.5 29 L9.5 18.5 L2 12 L12 11 Z" fill="#ffffff" stroke="#0b0c10" stroke-width="1.5"/><rect x="13" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/><rect x="17" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/></svg>
+          <svg class="mario-star" viewBox="0 0 32 32"><path d="M16 2 L20 11 L30 12 L22.5 18.5 L24.5 29 L16 23.5 L7.5 29 L9.5 18.5 L2 12 L12 11 Z" fill="#ffffff" stroke="#0b0c10" stroke-width="1.5"/><rect x="13" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/><rect x="17" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/></svg>
+          <svg class="mario-star" viewBox="0 0 32 32"><path d="M16 2 L20 11 L30 12 L22.5 18.5 L24.5 29 L16 23.5 L7.5 29 L9.5 18.5 L2 12 L12 11 Z" fill="#ffffff" stroke="#0b0c10" stroke-width="1.5"/><rect x="13" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/><rect x="17" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/></svg>
+          <svg class="mario-star mario-star-orange" viewBox="0 0 32 32"><path d="M16 2 L20 11 L30 12 L22.5 18.5 L24.5 29 L16 23.5 L7.5 29 L9.5 18.5 L2 12 L12 11 Z" fill="#ff5a00" stroke="#0b0c10" stroke-width="1.5"/><rect x="13" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/><rect x="17" y="12" width="2.2" height="5.5" rx="1" fill="#0b0c10"/></svg>
         </div>
       </div>
 
@@ -133,9 +176,31 @@
     <!-- PESTAÑAS DE NAVEGACIÓN PRINCIPAL (INICIO + 6 SECCIONES) -->
     <nav class="main-tabs main-tabs-7" aria-label="Secciones de Hernanbot">
       <button type="button" class="tab-btn active" data-tab="inicio">🏠 Inicio</button>
-      <button type="button" class="tab-btn" data-tab="playstation">🎮 PlayStation</button>
-      <button type="button" class="tab-btn" data-tab="xbox">❎ Xbox</button>
-      <button type="button" class="tab-btn" data-tab="nintendo">🍄 Nintendo</button>
+      <button type="button" class="tab-btn" data-tab="playstation">
+        <span class="tab-brand-wrap">
+          <svg class="brand-tab-svg" viewBox="0 0 36 28" aria-hidden="true">
+            <path d="M14.2 3v20.6l4.6 1.5V8.9c0-1.2.5-1.7 1.3-1.4.9.3 1.2 1.1 1.2 2.3v5.4c3.2 1.6 5.6 0 5.6-4.1 0-4-1.5-5.7-5.5-7L14.2 3zm-1.9 14.3L3.7 20.4c-2.6.9-3.2 2.2-1.2 3.3 1.8 1 4.8 1.2 7.4.3l2.4-.9v-2.7l-1.9.6c-1.5.5-2.9.4-3.7-.1-.8-.4-.5-1 .8-1.5l4.8-1.7v-2.4zm8 2.2v2.7l5.8-2c1.4-.5 2.7-.4 3.4.1.7.4.4 1-.9 1.4l-8.3 2.9v2.7l11-3.9c2.5-.9 3-2.3 1-3.4-1.9-1-5-1.1-7.7-.2l-4.3 1.7z" fill="currentColor"/>
+          </svg>
+          <span>PlayStation</span>
+        </span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="xbox">
+        <span class="tab-brand-wrap">
+          <svg class="brand-tab-svg" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M14 2C7.4 2 2 7.4 2 14s5.4 12 12 12 12-5.4 12-12S20.6 2 14 2zm-5.4 4.2c1.6-.9 3.5-1.4 5.4-1.4 1.9 0 3.8.5 5.4 1.4-1.4.4-3.4 1.7-5.4 3.4-2-1.7-4-3-5.4-3.4zm12.9 2.3c1.2 1.6 1.9 3.5 1.9 5.5 0 2.5-1 4.9-2.6 6.7-.3-2.7-1.9-6-4.7-8.8 1.9-1.8 3.9-3 5.4-3.4zm-15 0c1.5.4 3.5 1.6 5.4 3.4-2.8 2.8-4.4 6.1-4.7 8.8-1.6-1.8-2.6-4.2-2.6-6.7 0-2 .7-3.9 1.9-5.5zm7.5 6.8c2.9 2.7 4.7 6 4.8 8.3-1.4.8-3.1 1.2-4.8 1.2s-3.4-.4-4.8-1.2c.1-2.3 1.9-5.6 4.8-8.3z" fill="currentColor"/>
+          </svg>
+          <span>Xbox</span>
+        </span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="nintendo">
+        <span class="tab-brand-wrap">
+          <svg class="brand-tab-svg brand-tab-svg-nintendo" viewBox="0 0 64 24" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="20" rx="10" fill="none" stroke="currentColor" stroke-width="2.6"/>
+            <text x="32" y="15.5" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="10.5" font-weight="900" fill="currentColor" letter-spacing="0.4">Nintendo</text>
+          </svg>
+          <span>Nintendo</span>
+        </span>
+      </button>
       <button type="button" class="tab-btn" data-tab="recargas">🔥 Recargas</button>
       <button type="button" class="tab-btn" data-tab="soporte">🔓 Liberación &amp; PC</button>
       <button type="button" class="tab-btn" data-tab="sala">🕹️ Sala &amp; Local</button>
@@ -151,7 +216,11 @@
       <!-- 3 TARJETAS GRANDES DE MARCA -->
       <div class="brand-hub-grid">
         <button type="button" class="brand-hub-card brand-hub-ps js-go-tab" data-target-tab="playstation">
-          <div class="hub-icon">🎮</div>
+          <div class="hub-icon hub-icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 36 28">
+              <path d="M14.2 3v20.6l4.6 1.5V8.9c0-1.2.5-1.7 1.3-1.4.9.3 1.2 1.1 1.2 2.3v5.4c3.2 1.6 5.6 0 5.6-4.1 0-4-1.5-5.7-5.5-7L14.2 3zm-1.9 14.3L3.7 20.4c-2.6.9-3.2 2.2-1.2 3.3 1.8 1 4.8 1.2 7.4.3l2.4-.9v-2.7l-1.9.6c-1.5.5-2.9.4-3.7-.1-.8-.4-.5-1 .8-1.5l4.8-1.7v-2.4zm8 2.2v2.7l5.8-2c1.4-.5 2.7-.4 3.4.1.7.4.4 1-.9 1.4l-8.3 2.9v2.7l11-3.9c2.5-.9 3-2.3 1-3.4-1.9-1-5-1.1-7.7-.2l-4.3 1.7z" fill="#60a5fa"/>
+            </svg>
+          </div>
           <div class="hub-body">
             <span class="hub-badge">Sony</span>
             <h3>PlayStation</h3>
@@ -161,7 +230,11 @@
         </button>
 
         <button type="button" class="brand-hub-card brand-hub-xbox js-go-tab" data-target-tab="xbox">
-          <div class="hub-icon">❎</div>
+          <div class="hub-icon hub-icon-svg" aria-hidden="true">
+            <svg viewBox="0 0 28 28">
+              <path d="M14 2C7.4 2 2 7.4 2 14s5.4 12 12 12 12-5.4 12-12S20.6 2 14 2zm-5.4 4.2c1.6-.9 3.5-1.4 5.4-1.4 1.9 0 3.8.5 5.4 1.4-1.4.4-3.4 1.7-5.4 3.4-2-1.7-4-3-5.4-3.4zm12.9 2.3c1.2 1.6 1.9 3.5 1.9 5.5 0 2.5-1 4.9-2.6 6.7-.3-2.7-1.9-6-4.7-8.8 1.9-1.8 3.9-3 5.4-3.4zm-15 0c1.5.4 3.5 1.6 5.4 3.4-2.8 2.8-4.4 6.1-4.7 8.8-1.6-1.8-2.6-4.2-2.6-6.7 0-2 .7-3.9 1.9-5.5zm7.5 6.8c2.9 2.7 4.7 6 4.8 8.3-1.4.8-3.1 1.2-4.8 1.2s-3.4-.4-4.8-1.2c.1-2.3 1.9-5.6 4.8-8.3z" fill="#4ade80"/>
+            </svg>
+          </div>
           <div class="hub-body">
             <span class="hub-badge">Microsoft</span>
             <h3>Xbox</h3>
@@ -171,7 +244,12 @@
         </button>
 
         <button type="button" class="brand-hub-card brand-hub-nintendo js-go-tab" data-target-tab="nintendo">
-          <div class="hub-icon">🍄</div>
+          <div class="hub-icon hub-icon-svg hub-icon-nintendo" aria-hidden="true">
+            <svg viewBox="0 0 110 34">
+              <rect x="3" y="3" width="104" height="28" rx="14" fill="rgba(229, 37, 33, 0.2)" stroke="#f87171" stroke-width="3.2"/>
+              <text x="55" y="22.5" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="16" font-weight="900" fill="#fecaca" letter-spacing="0.5">Nintendo</text>
+            </svg>
+          </div>
           <div class="hub-body">
             <span class="hub-badge">Nintendo</span>
             <h3>Nintendo</h3>
