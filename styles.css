@@ -196,9 +196,19 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
 
 .hero-top {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
   margin-bottom: 16px;
+}
+
+.hero-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .brand-avatar {
@@ -325,15 +335,67 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   text-shadow: 3px 3px 0 #8a3800, 5px 5px 0 #090d16;
 }
 
-.brand-subtitle {
+.brand-subtitle-marquee {
+  width: 100%;
+  max-width: 540px;
+  overflow: hidden;
+  margin-top: 10px;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: rgba(11, 12, 16, 0.72);
+  border: 2px solid rgba(255, 224, 88, 0.45);
+  box-shadow: 2px 2px 0 #090d16;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.brand-subtitle-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 18px;
+  animation: brandTickerScroll 14s linear infinite;
+}
+
+.brand-subtitle-marquee:hover .brand-subtitle-track {
+  animation-play-state: paused;
+}
+
+.brand-subtitle-item {
   font-family: 'Silkscreen', monospace;
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   color: #fde68a;
-  margin-top: 8px;
   font-weight: 700;
   text-shadow: 2px 2px 0 #090d16;
-  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.brand-subtitle-sep {
+  color: #ff6214;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+@keyframes brandTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.trust-star-svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.currency-star-svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 @media (max-width: 640px) {
