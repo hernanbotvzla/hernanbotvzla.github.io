@@ -588,11 +588,12 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   padding: 10px 6px;
   border-radius: 7px;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.12s ease;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .tab-btn:hover {
   color: #ffffff;
+  transform: translateY(-1px);
   border-color: var(--smw-gold);
 }
 
@@ -601,6 +602,126 @@ h1, h2, h3, .tab-btn, .pill-btn, .btn-add, .btn-checkout, .card-badge, .console-
   border-color: #fff3b0;
   color: #1f1100;
   box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(160, 80, 0, 0.45);
+}
+
+/* COLORES PERSONALIZADOS POR BOTÓN DE CONSOLA Y SECCIÓN */
+.tab-btn[data-tab="inicio"] {
+  background: rgba(248, 184, 0, 0.18);
+  border-color: #f8b800;
+  color: #ffe885;
+}
+.tab-btn[data-tab="inicio"]:hover {
+  background: rgba(248, 184, 0, 0.32);
+  border-color: #fff3b0;
+  color: #ffffff;
+}
+.tab-btn[data-tab="inicio"].active {
+  background: linear-gradient(180deg, #ffe058 0%, #f8b800 100%);
+  border-color: #fff7cc;
+  color: #1f1100;
+  box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(160, 80, 0, 0.45);
+}
+
+.tab-btn[data-tab="playstation"] {
+  background: rgba(0, 112, 209, 0.22);
+  border-color: #2b8cff;
+  color: #b8dcff;
+}
+.tab-btn[data-tab="playstation"]:hover {
+  background: rgba(0, 112, 209, 0.38);
+  border-color: #7cc0ff;
+  color: #ffffff;
+}
+.tab-btn[data-tab="playstation"].active {
+  background: linear-gradient(180deg, #2b8cff 0%, #0058b8 100%);
+  border-color: #b8dcff;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(0, 32, 80, 0.55);
+}
+
+.tab-btn[data-tab="xbox"] {
+  background: rgba(16, 124, 16, 0.24);
+  border-color: #43b047;
+  color: #bdf5bf;
+}
+.tab-btn[data-tab="xbox"]:hover {
+  background: rgba(67, 176, 71, 0.38);
+  border-color: #86efac;
+  color: #ffffff;
+}
+.tab-btn[data-tab="xbox"].active {
+  background: linear-gradient(180deg, #43b047 0%, #107c10 100%);
+  border-color: #bbf7d0;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(5, 46, 22, 0.55);
+}
+
+.tab-btn[data-tab="nintendo"] {
+  background: rgba(229, 37, 33, 0.24);
+  border-color: #ef4444;
+  color: #fecaca;
+}
+.tab-btn[data-tab="nintendo"]:hover {
+  background: rgba(229, 37, 33, 0.4);
+  border-color: #fca5a5;
+  color: #ffffff;
+}
+.tab-btn[data-tab="nintendo"].active {
+  background: linear-gradient(180deg, #ff4b47 0%, #c81d19 100%);
+  border-color: #fecaca;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(80, 10, 10, 0.55);
+}
+
+.tab-btn[data-tab="recargas"] {
+  background: rgba(248, 184, 0, 0.18);
+  border-color: #f8b800;
+  color: #ffe885;
+}
+.tab-btn[data-tab="recargas"]:hover {
+  background: rgba(248, 184, 0, 0.32);
+  border-color: #fff3b0;
+  color: #ffffff;
+}
+.tab-btn[data-tab="recargas"].active {
+  background: linear-gradient(180deg, #ffe058 0%, #f8b800 100%);
+  border-color: #fff7cc;
+  color: #1f1100;
+  box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(160, 80, 0, 0.45);
+}
+
+.tab-btn[data-tab="soporte"] {
+  background: rgba(0, 112, 209, 0.22);
+  border-color: #2b8cff;
+  color: #b8dcff;
+}
+.tab-btn[data-tab="soporte"]:hover {
+  background: rgba(0, 112, 209, 0.38);
+  border-color: #7cc0ff;
+  color: #ffffff;
+}
+.tab-btn[data-tab="soporte"].active {
+  background: linear-gradient(180deg, #2b8cff 0%, #0058b8 100%);
+  border-color: #b8dcff;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(0, 32, 80, 0.55);
+}
+
+.tab-btn[data-tab="sala"] {
+  background: rgba(16, 124, 16, 0.24);
+  border-color: #43b047;
+  color: #bdf5bf;
+}
+.tab-btn[data-tab="sala"]:hover {
+  background: rgba(67, 176, 71, 0.38);
+  border-color: #86efac;
+  color: #ffffff;
+}
+.tab-btn[data-tab="sala"].active {
+  background: linear-gradient(180deg, #43b047 0%, #107c10 100%);
+  border-color: #bbf7d0;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #090d16, inset 0 -3px 0 rgba(5, 46, 22, 0.55);
 }
 
 .store-install-banner {
