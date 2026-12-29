@@ -932,6 +932,17 @@ window.HERNANBOT_DATA = {
       mensajeWa: "Hola Hernanbot! Quiero liberar mi PS3 con HEN e instalarle juegos ($10)."
     },
     {
+      consola: "PlayStation 4 & PS5 — Liberación",
+      badge: "🔓 $25 • Incluye 2 Juegos",
+      icono: "🎮",
+      imagen: "assets/consolas/ps4-ps5.png",
+      precio: "$25",
+      incluye: "Implementación de liberación para PS4 o PS5 + 2 juegos a escoger instalados en la consola.",
+      requisitos: "Traer la consola (se revisa versión de firmware compatible en tienda).",
+      extras: "Juegos adicionales instalados o digitales disponibles en catálogo.",
+      mensajeWa: "Hola Hernanbot! Quiero consultar la liberación para mi PS4 / PS5 ($25, incluye 2 juegos)."
+    },
+    {
       consola: "Xbox 360 — Instalación Chip RGH",
       badge: "🟢 $55 • Incluye 5 Juegos",
       icono: "❎",
